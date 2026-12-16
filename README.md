@@ -82,7 +82,7 @@ If you find a problem, please open a GitHub issue and I'll look into it and fix 
 
 Kipyo Kwon
 
-- [A11YCHK](https://www.a11ychk.com/ko), an automated web accessibility testing service
+- [A11YCHK](https://www.a11ychk.com/en), an automated web accessibility testing service
 - [codeslog](https://www.codeslog.com), a tech blog
 
 ### Licenses

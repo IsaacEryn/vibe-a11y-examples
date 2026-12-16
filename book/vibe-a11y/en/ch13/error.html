@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 13 Error Message Comparison — Accessible Vibe Coding</title>
+<meta name="description" content="Compare error displays that explain where the error is, why it happened, and how to fix it right next to the field.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* This page is the source for the book's figure (a good error state).
+     Both forms are shown right after submission, with errors displayed. */
+  body { font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif; background:#fff; color:#111; margin:0; }
+  .compare-row { display:flex; gap:56px; justify-content:center; align-items:flex-start;
+                 padding:44px 24px; flex-wrap:wrap; min-height:540px; align-content:flex-start; }
+  .col { width:330px; }
+  .col > h2 { font-size:16px; text-align:center; margin:0 0 6px; }
+  .ask { font-size:12.5px; color:#555; text-align:center; margin:0 0 16px; }
+  .form { border:1px solid #d5d5d5; border-radius:12px; padding:20px 18px 22px; }
+  .field { margin:0 0 16px; }
+  label { display:block; font-size:13.5px; font-weight:600; margin:0 0 6px; }
+  input { width:100%; box-sizing:border-box; padding:9px 11px; font-size:14px;
+          font-family:inherit; border:1px solid #9ca3af; border-radius:7px; background:#fff; }
+  input.wrong { border-color:#dc2626; border-width:2px; }
+  .send { width:100%; padding:11px; border-radius:8px; border:0; cursor:pointer;
+          background:#1d4ed8; color:#fff; font-size:15px; font-weight:700; font-family:inherit; }
+  /* Bad example: a single vague line at the top of the form */
+  .top-err { background:#fee2e2; color:#7f1d1d; border-radius:8px; padding:10px 12px;
+             font-size:13.5px; margin:0 0 16px; }
+  /* Good example: where, why, and how right next to the field */
+  .field-err { display:flex; gap:6px; align-items:flex-start; font-size:12.5px;
+               color:#b91c1c; margin:6px 0 0; line-height:1.55; }
+  .field-err b { flex:none; }
+  .summary { border:1px solid #dc2626; border-left-width:5px; background:#fef2f2; color:#7f1d1d;
+             border-radius:8px; padding:12px 14px; margin:0 0 16px; font-size:13px; line-height:1.6; }
+  .summary h3 { font-size:13.5px; margin:0 0 6px; }
+  .summary a { color:#7f1d1d; }
+  .caption { font-size:12.5px; color:#666; margin-top:12px; text-align:center;
+             font-family:inherit; line-height:1.6; }
+  :focus-visible { outline:3px solid #1d4ed8; outline-offset:2px; }
+
+  /* Notes outside the comparison area. */
+  .below { max-width:660px; margin:0 auto; padding:0 24px 56px; line-height:1.7; }
+  .below .notice { border:1px solid #92400e; border-left-width:5px; background:#fffbeb; color:#78350f;
+                   border-radius:10px; padding:14px 18px; margin:0 0 20px; }
+  .below p { margin:0 0 14px; }
+  .below a { color:#1d4ed8; }
+  .below footer { margin-top:28px; padding-top:16px; border-top:1px solid #d4d4d8;
+                  font-size:.85rem; color:#52525b; }
+  .below footer a { color:#52525b; }
+
+  /* A heading hidden visually but read by screen readers. Hidden visually only
+     so it doesn't change the print figure area (display:none would hide it from assistive technology too). */
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+             overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .caption code { font-family:ui-monospace,monospace; font-size:.95em; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr-only">Chapter 13 Error Message Comparison</h1>
+  <div class="compare-row">
+    <div class="col">
+      <h2>Common error display</h2>
+      <p class="ask">Right after clicking Sign up</p>
+      <div class="form">
+        <div class="top-err">Please check your input.</div>
+        <div class="field">
+          <label for="b-mail">Email</label>
+          <input id="b-mail" type="text" class="wrong" value="sam.gmail.com">
+        </div>
+        <div class="field">
+          <label for="b-pw">Password</label>
+          <input id="b-pw" type="password" class="wrong" value="1234">
+        </div>
+        <button type="button" class="send">Sign up</button>
+      </div>
+      <p class="caption">Doesn't say which field is wrong or why<br>
+        Without seeing the red border, there's no clue</p>
+    </div>
+
+    <div class="col">
+      <h2>Errors that say where, why, and how</h2>
+      <p class="ask">Right after clicking Sign up</p>
+      <div class="form">
+        <div class="summary" role="alert">
+          <h3>Fix two fields to finish signing up</h3>
+          <a href="#g-mail">Email</a> · <a href="#g-pw">Password</a>
+        </div>
+        <div class="field">
+          <label for="g-mail">Email</label>
+          <input id="g-mail" type="text" class="wrong" value="sam.gmail.com"
+                 aria-describedby="g-mail-err" aria-invalid="true">
+          <p class="field-err" id="g-mail-err"><b>Error</b>
+            <span>The email is missing an @. Example: name@example.com</span></p>
+        </div>
+        <div class="field">
+          <label for="g-pw">Password</label>
+          <input id="g-pw" type="password" class="wrong" value="1234"
+                 aria-describedby="g-pw-err" aria-invalid="true">
+          <p class="field-err" id="g-pw-err"><b>Error</b>
+            <span>4 characters entered. Enter at least 8 characters.</span></p>
+        </div>
+        <button type="button" class="send">Sign up</button>
+      </div>
+      <p class="caption">The summary states how many errors there are and links to each field<br>
+        The message next to each field says what's wrong and how to fix it</p>
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="notice">
+      <p><strong>"Common error display" is an intentionally broken teaching example.</strong>
+         It signals errors only with red borders and a single line: "Please check your input."
+         Users who can't easily tell colors apart or who can't see the screen have no way
+         to know what needs to be fixed.</p>
+    </div>
+    <p>Good error messages say three things: <strong>where</strong> the error is (which field),
+       <strong>why</strong> it's wrong (the rule), and <strong>how</strong> to fix it (an example).
+       The messages in "Errors that say where, why, and how" are written that way (WCAG 3.3.1 Error Identification, 3.3.3 Error Suggestion).</p>
+    <p>The structure matters too. Each error message is connected to its field with <code>aria-describedby</code>,
+       so a screen reader reads the error along with the field. The summary box uses <code>role="alert"</code>
+       so it's announced right after submission, and each link moves focus straight to the field with the error.
+       Covered in Chapter 13 of the book.</p>
+    <p><a href="../">Back to demo list</a> ·
+       <a href="compare.html">View label comparison</a></p>
+    <footer>
+      Accessible Vibe Coding companion demo ·
+      <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

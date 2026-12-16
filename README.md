@@ -1,6 +1,6 @@
 # vibe-a11y-examples
 
-《바이브 코딩, 사용자가 늘어나는 웹의 비밀》(가제) — AI 시대 바이브 코더를 위한 웹 접근성 실전 가이드의
+《접근성까지 챙기는 바이브 코딩》 — 복사해 붙여 넣는 AI 프롬프트로 만드는 웹 접근성 실전 가이드(WCAG·KWCAG 2.2)의
 **실습 데모 사이트·예제 저장소**입니다.
 
 Companion demos and examples for *Accessible Vibe Coding*, a book on web accessibility for people

@@ -29,5 +29,5 @@ made changes. For example:
 
 한국어로 표기할 때의 예:
 
-> 권기표, 《바이브 코딩, 사용자가 늘어나는 웹의 비밀》의 접근성 프롬프트를 바탕으로 함
+> 권기표, 《접근성까지 챙기는 바이브 코딩》의 접근성 프롬프트를 바탕으로 함
 > (https://github.com/IsaacEryn/vibe-a11y-examples), CC BY 4.0. 일부 수정함.

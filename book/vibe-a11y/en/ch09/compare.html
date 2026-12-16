@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9: Real Button vs. Fake Button — Accessible Vibe Coding</title>
+<meta name="description" content="Two buttons that look identical. One is a button element and one is a div. They look the same, but behave differently.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* This page is the source for the book figure (real button vs. fake button comparison).
+     Keep the layout and button styles in the upper comparison area as-is to match the print capture.
+     Only the notice area below was added later. */
+  body { font-family: 'Apple SD Gothic Neo','Noto Sans KR',sans-serif; background:#fff; color:#111; }
+  /* Set a minimum height so the notice below does not intrude into the print capture area (top portion at 1000px width). */
+  .compare-row { display:flex; gap:64px; justify-content:center; align-items:flex-start;
+                 padding:56px 24px; flex-wrap:wrap; min-height:460px; align-content:flex-start; }
+  .col { text-align:center; width: 260px; }
+  .col h2 { font-size:17px; margin:0 0 6px; }
+  .col p  { font-size:13px; color:#555; margin:0 0 20px; font-family: ui-monospace, monospace; }
+  /* Identical styles for both buttons */
+  .submit-btn {
+    display:inline-block; border:0; cursor:pointer;
+    padding:14px 44px; border-radius:12px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);
+    color:#fff; font-size:17px; font-weight:700; font-family:inherit;
+  }
+  :focus-visible { outline:3px solid #1d4ed8; outline-offset:3px; }
+
+  /* Notice area outside the comparison section below. */
+  .below { max-width:660px; margin:0 auto; padding:0 24px 56px; line-height:1.7; }
+  .below .notice { border:1px solid #92400e; border-left-width:5px; background:#fffbeb; color:#78350f;
+                   border-radius:10px; padding:14px 18px; margin:0 0 20px; }
+  .below p { margin:0 0 14px; }
+  .below a { color:#1d4ed8; }
+  .below footer { margin-top:28px; padding-top:16px; border-top:1px solid #d4d4d8;
+                  font-size:.85rem; color:#52525b; }
+  .below footer a { color:#52525b; }
+
+  /* Heading hidden visually but read by screen readers. Visually hidden so the print capture area
+     stays unchanged (hiding with display:none would also remove it from assistive technology). */
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+             overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr-only">Chapter 9: Real Button vs. Fake Button</h1>
+  <div class="compare-row">
+    <div class="col">
+      <h2>Real button</h2>
+      <p>&lt;button&gt;</p>
+      <button type="button" class="submit-btn" onclick="alert('Submitted')">Submit</button>
+    </div>
+    <div class="col">
+      <h2>Fake button</h2>
+      <p>&lt;div onclick&gt;</p>
+      <div class="submit-btn" onclick="alert('Submitted')">Submit</div>
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="notice">
+      <p><strong>"Fake button" is an intentionally broken teaching example.</strong>
+         It is built with <code>&lt;div onclick&gt;</code>, so it only works with a mouse.
+         Press the <kbd>Tab</kbd> key and you will see that focus only lands on "Real button."</p>
+    </div>
+    <p>This page is also a practice target for accessibility testing tools.
+       Because heading elements and landmarks were intentionally omitted, running a check
+       flags both "missing h1" and "missing landmarks." Chapter 22 of the book walks through these results.</p>
+    <p><a href="../">Back to all demos</a> ·
+       <a href="bad.html">View fake button only</a> ·
+       <a href="good.html">View real button only</a></p>
+    <footer>
+      Accessible Vibe Coding companion demo ·
+      <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

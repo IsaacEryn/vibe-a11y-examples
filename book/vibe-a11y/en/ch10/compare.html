@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 10: What remains when images are turned off — Accessible Vibe Coding</title>
+<meta name="description" content="Compare how a page looks when images fail to load, with and without alt text.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* This page is the source for the book's figure (the page with images turned off, with alt text on show).
+     The images in the comparison area intentionally point to a nonexistent URL so the browser displays the alt text instead. */
+  body { font-family:'Apple SD Gothic Neo','Noto Sans KR',sans-serif; background:#fff; color:#111; margin:0; }
+  .compare-row { display:flex; gap:56px; justify-content:center; align-items:flex-start;
+                 padding:44px 24px; flex-wrap:wrap; min-height:520px; align-content:flex-start; }
+  .col { width:330px; }
+  .col > h2 { font-size:16px; text-align:center; margin:0 0 16px; }
+  .card { border:1px solid #d5d5d5; border-radius:12px; padding:18px; }
+  .card h3 { font-size:15.5px; margin:0 0 12px; }
+  /* Because the URL does not exist, the browser renders the alt text instead. Fixed dimensions keep the layout space intact. */
+  .shot { display:block; width:100%; height:150px; border:1px dashed #c4c4c4; border-radius:8px;
+          background:#fafafa; font-size:13.5px; color:#374151; padding:8px; box-sizing:border-box; }
+  .meta { font-size:13.5px; color:#374151; margin:12px 0 0; line-height:1.6; }
+  .caption { font-size:12.5px; color:#666; margin-top:12px; text-align:center;
+             font-family:inherit; line-height:1.6; }
+
+  /* Notes below sit outside the comparison area. */
+  .below { max-width:660px; margin:0 auto; padding:0 24px 56px; line-height:1.7; }
+  .below .notice { border:1px solid #92400e; border-left-width:5px; background:#fffbeb; color:#78350f;
+                   border-radius:10px; padding:14px 18px; margin:0 0 20px; }
+  .below h2 { font-size:1.05rem; margin:28px 0 10px; }
+  .below p { margin:0 0 14px; }
+  .below a { color:#1d4ed8; }
+  .below footer { margin-top:28px; padding-top:16px; border-top:1px solid #d4d4d8;
+                  font-size:.85rem; color:#52525b; }
+  .below footer a { color:#52525b; }
+
+  /* Heading hidden visually but read by screen readers. Visually hidden only so it does not alter
+     the screenshot region for print (display:none would hide it from assistive technology as well). */
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+             overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .caption code { font-family:ui-monospace,monospace; font-size:.95em; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr-only">Chapter 10: What remains when images are turned off</h1>
+  <div class="compare-row">
+    <div class="col">
+      <h2>Without alt text</h2>
+      <div class="card">
+        <h3>Spring One-Day Workshop</h3>
+        <img class="shot" src="none.png" alt="">
+        <p class="meta">Saturday, March 15 · Max 8 participants</p>
+      </div>
+      <p class="caption"><code>img alt=""</code><br>When the photo fails to load, only an empty box remains</p>
+    </div>
+
+    <div class="col">
+      <h2>With alt text</h2>
+      <div class="card">
+        <h3>Spring One-Day Workshop</h3>
+        <img class="shot" src="none.png"
+             alt="Six participants sitting around a wooden table, filling flower pots with soil">
+        <p class="meta">Saturday, March 15 · Max 8 participants</p>
+      </div>
+      <p class="caption"><code>img alt="Six participants sitting around…"</code><br>Even when the photo fails to load, what was there remains</p>
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="notice">
+      <p><strong>"Without alt text" is an intentionally broken teaching example.</strong>
+         It is an informative photo, yet its alt text is left empty with <code>alt=""</code>.
+         When you leave a non-decorative image empty, that information disappears completely.</p>
+    </div>
+    <p>The image sources in both cards deliberately point to a missing file. What you see right now
+       is what appears whenever an image fails to load, and it is also what a screen reader user
+       experiences every time. The same thing happens on slow connections, with blocked images, or with broken links.</p>
+    <p>You can see the same result by turning images off in your browser settings. In Chrome,
+       go to Settings, Site settings, Images, and select "Don't allow sites to show images."
+       Try this on your own site and you will quickly see which photos actually carried information.
+       Covered in Chapter 10 of the book.</p>
+    <p><a href="../">Back to all demos</a> ·
+       <a href="../prompts/">View copy-and-paste prompts</a></p>
+    <footer>
+      Accessible Vibe Coding companion demo ·
+      <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

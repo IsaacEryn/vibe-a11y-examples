@@ -33,6 +33,8 @@ See [English](#english) below.
 
 ## 저자
 
+권기표(Kipyo Kwon)
+
 - 웹 접근성 자동 검사 서비스 [A11YCHK](https://www.a11ychk.com/ko)
 - 기술 블로그 [codeslog](https://www.codeslog.com)
 
@@ -45,7 +47,7 @@ See [English](#english) below.
   출처를 밝히면 복사·수정·재배포할 수 있습니다. 프롬프트나 규칙 세트 안에 들어 있는 코드 조각도 이 라이선스를 따릅니다.
   자세한 내용은 [LICENSE-CC-BY-4.0.md](LICENSE-CC-BY-4.0.md).
 - **예제 코드**(HTML·CSS·JavaScript, 실습 zip, `scripts/`): MIT 라이선스. [LICENSE](LICENSE).
-- **책 본문 산문과 그림**은 이 저장소에 없습니다. 저작권은 저자에게 있습니다(All rights reserved).
+- **책 본문 산문과 그림**은 이 저장소에 없습니다. 저작권은 저자 권기표에게 있습니다(All rights reserved).
 
 ---
 
@@ -76,6 +78,13 @@ If you find a problem, please open a GitHub issue and I'll look into it and fix 
 | `book/vibe-a11y/en/rules/` | The accessibility starter rule set to copy |
 | `book/vibe-a11y/en/prompts/` | Every copy-and-paste prompt in the book |
 
+### Author
+
+Kipyo Kwon
+
+- [A11YCHK](https://www.a11ychk.com/ko), an automated web accessibility testing service
+- [codeslog](https://www.codeslog.com), a tech blog
+
 ### Licenses
 
 The material in this repository is licensed as follows. The same terms apply to the book.
@@ -86,4 +95,4 @@ The material in this repository is licensed as follows. The same terms apply to 
   by the same license. See [LICENSE-CC-BY-4.0.md](LICENSE-CC-BY-4.0.md).
 - **Example code** (HTML, CSS, JavaScript, the practice ZIP files, and `scripts/`): MIT License.
   See [LICENSE](LICENSE).
-- **The book's prose and illustrations** are not in this repository. They are © the author, all rights reserved.
+- **The book's prose and illustrations** are not in this repository. They are © Kipyo Kwon, all rights reserved.

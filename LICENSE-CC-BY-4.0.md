@@ -1,6 +1,6 @@
 # Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-Copyright (c) 2026 Kwon Kipyo (IsaacEryn)
+Copyright (c) 2026 Kipyo Kwon
 
 The prompts, rule sets, and templates in this repository are licensed under the
 Creative Commons Attribution 4.0 International License.
@@ -24,10 +24,10 @@ repository, are under the MIT License in `LICENSE`.
 When you share or adapt this material, name the source, link to the license, and say whether you
 made changes. For example:
 
-> Based on the accessibility prompts from *Accessible Vibe Coding*
+> Based on the accessibility prompts from *Accessible Vibe Coding* by Kipyo Kwon
 > (https://github.com/IsaacEryn/vibe-a11y-examples), licensed under CC BY 4.0. Changes were made.
 
 한국어로 표기할 때의 예:
 
-> 《바이브 코딩, 사용자가 늘어나는 웹의 비밀》 예제 저장소의 접근성 프롬프트를 바탕으로 함
+> 권기표, 《바이브 코딩, 사용자가 늘어나는 웹의 비밀》의 접근성 프롬프트를 바탕으로 함
 > (https://github.com/IsaacEryn/vibe-a11y-examples), CC BY 4.0. 일부 수정함.

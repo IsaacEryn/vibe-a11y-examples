@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home — Green Shop Café</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="logo">Green Shop Café</span>
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="location.html">Directions</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <h1>The quietest café in the neighborhood</h1>
+      <p class="sub">We roast our beans every Thursday. Plenty of seating after 2 p.m.</p>
+      <a class="cta" href="location.html">View directions</a>
+    </div>
+
+    <section class="section">
+      <h2>Today's menu</h2>
+      <ul class="cards">
+      <li class="card">
+        <img class="thumb" src="images/menu1.jpg" alt="Pour-over coffee in a white cup">
+        <div class="body">
+          <h3><a href="menu.html">Pour-over coffee</a></h3>
+          <p class="price">$5.00</p>
+        </div>
+      </li>
+      <li class="card">
+        <img class="thumb" src="images/menu2.jpg" alt="Fruit soda topped with a lemon slice">
+        <div class="body">
+          <h3><a href="menu.html">Seasonal fruit soda</a></h3>
+          <p class="price">$6.50</p>
+        </div>
+      </li>
+      <li class="card">
+        <img class="thumb" src="images/menu3.jpg" alt="A slice of cheesecake">
+        <div class="body">
+          <h3><a href="menu.html">Cheesecake</a></h3>
+          <p class="price">$6.00</p>
+        </div>
+      </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Notice</h2>
+      <p class="sub">We will be closed on August 15 for a scheduled holiday. See below for details.</p>
+      <button type="button" class="cta" onclick="document.getElementById('notice').showModal()">Open notice</button>
+    </section>
+
+    <dialog id="notice" aria-labelledby="notice-title">
+      <h2 id="notice-title">August holiday closure</h2>
+      <p>We will be closed on Friday, August 15. Regular hours resume on August 16.</p>
+      <button type="button" class="cta" onclick="this.closest('dialog').close()">Close</button>
+    </dialog>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Green Shop Café · 123 Maple St, Portland · (555) 010-0100</div>
+</footer>
+
+</body>
+</html>

@@ -1,7 +1,7 @@
 # Accessibility starter rule set
 
 The "copy-and-paste rules" from Chapter 8 of *Accessible Vibe Coding*.
-Paste them into your project's AI rules file (CLAUDE.md, AGENTS.md, Cursor rules, and so on).
+Paste them into your project's AI rules file (CLAUDE.md, AGENTS.md, Cursor Rules, and so on).
 
 ```markdown
 ## Accessibility rules (apply to all UI work)

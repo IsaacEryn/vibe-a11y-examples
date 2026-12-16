@@ -118,8 +118,8 @@ LANGS = {
         r_desc='A web accessibility rule set to paste into your AI rules file. The full rule set from Chapter 8 of the book.',
         r_h1='Accessibility starter rule set',
         r_lede="The rules you build in Chapter 8 of the book. Paste the whole set into your project's AI rules file.",
-        r_intro=('  <p>Paste these rules into the file your AI coding tool reads every time (CLAUDE.md, AGENTS.md, Cursor rules, and so on).\n'
-                 '     Once they are in place, they apply to every screen you build from then on.\n'
+        r_intro=('  <p>Paste these rules into the file your AI coding tool reads every time (CLAUDE.md, AGENTS.md, Cursor Rules, and so on).\n'
+                 '     Once they are in place, the AI reads them every time it builds a screen.\n'
                  '     Chapter 8 of the book explains why each rule is written the way it is.</p>'),
         r_snippet='Full rule set', r_copy='Copy all',
     ),

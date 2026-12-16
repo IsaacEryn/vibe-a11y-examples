@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 12: Screen with invisible focus (bad example) — Accessible Vibe Coding</title>
+<title>Chapter 12: A screen with focus erased and the Tab order thrown off (bad example) — Accessible Vibe Coding</title>
 <meta name="description" content="A screen with the focus indicator erased and the Tab order thrown off. Try navigating it with your keyboard.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -17,8 +17,8 @@
   .stage :focus { outline: none; }
   .stage :focus-visible { outline: none; }
 
-  /* Issue 2: The visual order on screen is Name → Email → Register,
-     but the DOM order is reversed, so Tab starts at Register. */
+  /* Issue 2: The visual order on screen is Name → Email → Sign up,
+     but the DOM order is reversed, so Tab starts at Sign up. */
   .f-name   { order: 1; }
   .f-email  { order: 2; }
   .f-submit { order: 3; }
@@ -29,7 +29,7 @@
 
 <header>
   <p class="topnav"><a href="../">Back to all demos</a></p>
-  <h1>Chapter 12 — Screen with invisible focus</h1>
+  <h1>Chapter 12 — A screen with focus erased and the Tab order thrown off</h1>
   <div class="notice">
     <p><strong>This is an intentionally broken teaching example.</strong>
        Inside the dashed box below, the focus indicator has been erased and the <kbd>Tab</kbd> order is scrambled.
@@ -50,8 +50,8 @@
   <div class="stage">
     <h2>Class registration</h2>
     <div class="fields">
-      <!-- The DOM order is Register → Email → Name, but CSS order reverses it visually on screen -->
-      <div class="f-submit"><button type="button" onclick="alert('Registration submitted.')">Register</button></div>
+      <!-- The DOM order is Sign up → Email → Name, but CSS order reverses it visually on screen -->
+      <div class="f-submit"><button type="button" onclick="alert('Thanks! You\'re signed up.')">Sign up</button></div>
       <div class="f-email">
         <label for="email">Email</label>
         <input id="email" type="email" autocomplete="email">

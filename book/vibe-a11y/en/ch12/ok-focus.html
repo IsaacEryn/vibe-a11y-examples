@@ -27,9 +27,9 @@
     <h2>Try this</h2>
     <ol>
       <li>Press <kbd>Tab</kbd> and an outline shows where focus is right now.</li>
-      <li>The focus order matches what you see on screen: Name, Email, Register.</li>
-      <li>No outline appears when you click with a mouse,
-          thanks to <code>:focus-visible</code>.</li>
+      <li>The focus order matches what you see on screen: Name, Email, Sign up.</li>
+      <li>Clicking the Sign up button with a mouse doesn't draw an outline, thanks to <code>:focus-visible</code>.
+          Text fields still show it when clicked, which is what you want.</li>
     </ol>
   </div>
 
@@ -44,13 +44,12 @@
         <label for="email">Email</label>
         <input id="email" type="email" autocomplete="email">
       </div>
-      <div><button type="button" onclick="alert('Registration submitted')">Register</button></div>
+      <div><button type="button" onclick="alert('Thanks! You\'re signed up.')">Sign up</button></div>
     </div>
   </div>
 
-  <p>Only two things changed: removing the CSS that hid the focus indicator and
-     replacing it with <code>:focus-visible</code>, and matching the markup order
-     to the visual order instead of reversing it with CSS.</p>
+  <p>Only two things changed. The CSS that hid the focus indicator was replaced with <code>:focus-visible</code>,
+     and the markup order now matches the visual order instead of being reversed with CSS.</p>
 
   <nav class="pager" aria-label="Related demos">
     <a href="no-focus.html">Compare with the broken version</a>

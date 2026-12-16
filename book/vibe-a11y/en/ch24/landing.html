@@ -9,8 +9,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   /* Finished example for the Chapter 24 walkthrough. Also the source for the
-     figure in the book, so spacing is sized to fit the whole landing page in
-     one viewport capture. Unlike other demos, this page has only the good
+     figure in the book (keyboard focus on the Sign up button). Unlike other demos, this page has only the good
      example because it is the walkthrough result. */
   :root { --line:#E0D6CC; --muted:#5D4037; --brand:#1B5E20; --ink:#3E2723; --paper:#FFF8F0; }
   * { box-sizing:border-box; }
@@ -49,10 +48,10 @@
 
   .form { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px 16px; }
   .form .full { grid-column:1 / -1; }
-  label { display:block; font-size:15px; font-weight:600; margin:0 0 5px; }
+  label { display:block; font-size:16px; font-weight:600; margin:0 0 5px; }
   input, select, textarea { width:100%; padding:11px 12px; font-size:16px; font-family:inherit;
                   border:1px solid #8a8a93; min-height:44px; border-radius:7px; background:#fff; }
-  .hint { font-size:14px; color:var(--muted); margin:5px 0 0; }
+  .hint { font-size:16px; color:var(--muted); margin:5px 0 0; }
   .submit { background:var(--brand); color:#fff; border:0; border-radius:9px; cursor:pointer;
             font-size:15.5px; font-weight:700; font-family:inherit; padding:12px 28px; min-height:44px; }
   footer { padding:18px 0 30px; font-size:14px; color:var(--muted); }
@@ -61,7 +60,11 @@
   /* One rule from this walkthrough: design the focus indicator instead of removing it. */
   :focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
   @media (max-width:700px) { .form { grid-template-columns:1fr; } }
-  .req { font-weight:400; color:#5d4037; font-size:.86em; }
+  .req { font-weight:400; color:#5d4037; font-size:inherit; }
+  .err { font-size:16px; color:#B71C1C; margin:5px 0 0; }
+  .err:empty { display:none; }
+  .status { margin:12px 0 0; font-weight:600; color:var(--brand); }
+  .status:empty { display:none; }
 </style>
 </head>
 <body>
@@ -88,7 +91,7 @@
     <section aria-labelledby="h-details">
       <h2 id="h-details">When, where, and how much</h2>
       <ul class="facts">
-        <li><strong>When:</strong> Saturdays in March, 10:00 AM to 12:00 PM (2 hours)</li>
+        <li><strong>When:</strong> Three sessions in March, 10:00 AM to 12:00 PM (2 hours)</li>
         <li><strong>Where:</strong> Corner Café, upstairs room, 214 Maple Street</li>
         <li><strong>Tuition:</strong> $45 per person, beans and equipment included</li>
         <li><strong>Class size:</strong> 8 spots per session</li>
@@ -107,46 +110,52 @@
     <section>
       <h2>Available sessions</h2>
       <table class="seats">
-        <caption>Spots left for each Saturday session, 10:00 AM to 12:00 PM.</caption>
+        <caption>Spots left for each March session, 10:00 AM to 12:00 PM.</caption>
         <thead>
           <tr><th scope="col">Date</th><th scope="col">Spots left</th><th scope="col">Status</th></tr>
         </thead>
         <tbody>
-          <tr><td>Saturday, March 15</td><td>5 spots</td><td><span class="tag open">Open</span></td></tr>
-          <tr><td>Saturday, March 22</td><td>0 spots</td><td><span class="tag full">Full</span></td></tr>
-          <tr><td>Saturday, March 29</td><td>2 spots</td><td><span class="tag open">Open</span></td></tr>
+          <tr><td>March 15</td><td>5 spots</td><td><span class="tag open">Open</span></td></tr>
+          <tr><td>March 22</td><td>0 spots</td><td><span class="tag full">Full</span></td></tr>
+          <tr><td>March 29</td><td>2 spots</td><td><span class="tag open">Open</span></td></tr>
         </tbody>
       </table>
     </section>
 
     <section id="apply">
       <h2>Sign up</h2>
-      <div class="form">
+      <p>Give us your name, email address, and preferred date, and add any questions or notes you have.</p>
+      <form class="form" id="signup-form" novalidate>
         <div>
           <label for="ap-name">Name <span class="req">(required)</span></label>
-          <input id="ap-name" type="text" autocomplete="name" required>
+          <input id="ap-name" type="text" autocomplete="name" required aria-describedby="ap-name-err">
+          <p class="err" id="ap-name-err"></p>
         </div>
         <div>
           <label for="ap-mail">Email address <span class="req">(required)</span></label>
-          <input id="ap-mail" type="email" autocomplete="email" aria-describedby="ap-mail-hint" required>
-          <p class="hint" id="ap-mail-hint">We will send a confirmation email. Example: name@example.com</p>
+          <input id="ap-mail" type="email" autocomplete="email" required aria-describedby="ap-mail-hint ap-mail-err">
+          <p class="hint" id="ap-mail-hint">We'll email you a confirmation.</p>
+          <p class="err" id="ap-mail-err"></p>
         </div>
         <div>
           <label for="ap-date">Preferred date <span class="req">(required)</span></label>
-          <select id="ap-date" required>
-            <option>Saturday, March 15 (5 spots left)</option>
-            <option>Saturday, March 29 (2 spots left)</option>
+          <select id="ap-date" required aria-describedby="ap-date-hint ap-date-err">
+            <option value="">Choose a date</option>
+            <option>March 15 (5 spots left)</option>
+            <option>March 29 (2 spots left)</option>
           </select>
-          <p class="hint">March 22 is full.</p>
+          <p class="hint" id="ap-date-hint">March 22 is full.</p>
+          <p class="err" id="ap-date-err"></p>
         </div>
         <div class="full">
           <label for="ap-note">Questions or notes <span class="req">(optional)</span></label>
           <textarea id="ap-note" rows="3"></textarea>
         </div>
         <div class="full">
-          <button type="button" class="submit">Confirm signup</button>
+          <button type="submit" class="submit">Confirm signup</button>
+          <p class="status" id="signup-status" role="status"></p>
         </div>
-      </div>
+      </form>
     </section>
   </div>
 </main>
@@ -162,6 +171,35 @@
   // The figure in the book shows keyboard focus on the Sign up button. This switch reproduces that state.
   // Nothing happens for regular visitors.
   if (location.search.includes('focus=cta')) document.querySelector('.cta').focus();
+
+  // Signup form: errors appear as text under each field, focus goes to the first
+  // field with an error, and the result is announced through the role="status" region.
+  (function () {
+    var form = document.getElementById('signup-form');
+    var status = document.getElementById('signup-status');
+    var fields = [
+      { id: 'ap-name', check: function (v) { return v.trim() ? '' : 'Enter your name so we can save your spot.'; } },
+      { id: 'ap-mail', check: function (v) {
+          if (!v.trim()) return 'Enter your email address so we can send a confirmation. Example: name@example.com';
+          if (v.indexOf('@') < 0) return 'The email is missing an @. Example: name@example.com';
+          return ''; } },
+      { id: 'ap-date', check: function (v) { return v ? '' : 'Choose a preferred date from the list. March 22 is full.'; } }
+    ];
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      fields.forEach(function (f) {
+        var el = document.getElementById(f.id);
+        var msg = f.check(el.value);
+        document.getElementById(f.id + '-err').textContent = msg;
+        if (msg) { el.setAttribute('aria-invalid', 'true'); if (!first) first = el; }
+        else el.removeAttribute('aria-invalid');
+      });
+      if (first) { status.textContent = ''; first.focus(); return; }
+      status.textContent = '';
+      status.textContent = "Thanks! You're signed up. (This is a demo, so nothing was sent.)";
+    });
+  })();
 </script>
 </body>
 </html>

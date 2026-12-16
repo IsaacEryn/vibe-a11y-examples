@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Green Shop Café</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="logo">Green Shop Café</div>
+    <div class="nav">
+      <a class="n-loca" href="location.html">Directions</a>
+      <a class="n-menu" href="menu.html">Menu</a>
+      <a class="n-home" href="index.html">Home</a>
+      <a href="notice/list.html">Announcements</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <img class="banner" src="images/banner-summer.jpg" alt="banner-summer.jpg">
+
+  <div class="hero">
+    <div class="big">The quietest café in the neighborhood</div>
+    <p class="sub">We roast our beans every Thursday. Plenty of seating after 2 p.m.</p>
+    <div class="cta" onclick="location.href='location.html'">View directions</div>
+  </div>
+
+  <div class="section">
+    <div class="title">Today's menu</div>
+    <div class="cards">
+      <div class="card" onclick="location.href='menu.html'">
+        <img class="thumb" src="images/menu1.jpg" alt="menu1.jpg">
+        <div class="body">
+          <div class="name">Pour-over coffee</div>
+          <p class="price">$5.00</p>
+        </div>
+      </div>
+      <div class="card" onclick="location.href='menu.html'">
+        <img class="thumb" src="images/menu2.jpg" alt="menu2.jpg">
+        <div class="body">
+          <div class="name">Seasonal fruit soda</div>
+          <p class="price">$6.50</p>
+        </div>
+      </div>
+      <div class="card" onclick="location.href='menu.html'">
+        <img class="thumb" src="images/menu3.jpg" alt="menu3.jpg">
+        <div class="body">
+          <div class="name">Cheesecake</div>
+          <p class="price">$6.00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="title">Announcements</div>
+    <ul class="list">
+      <li><a href="notice/n05.html">August closure</a><div class="date">Aug 1, 2026</div></li>
+      <li><a href="notice/n04.html">Summer drinks now available</a> <span class="tag-new">NEW</span><div class="date">Jun 20, 2026</div></li>
+      <li><a href="notice/n03.html">Reduced holiday hours</a><div class="date">May 6, 2026</div></li>
+    </ul>
+    <div class="cta" onclick="openNotice()">View all announcements</div>
+  </div>
+
+  <div class="foot">Green Shop Café · 123 Maple St, Portland · (503) 555-0100</div>
+</div>
+
+<div class="notice-dim" id="dim">
+  <div class="notice-box">
+    <h3>August closure</h3>
+    <p>We will be closed on August 15. Regular hours resume on August 16.</p>
+    <div class="notice-close" onclick="closeNotice()">Close</div>
+  </div>
+</div>
+
+<script>
+  function openNotice() { location.href = 'notice/list.html'; }
+  function closeNotice() { document.getElementById('dim').style.display = 'none'; }
+</script>
+</body>
+</html>

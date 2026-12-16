@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-day pour-over class signup — Chapter 24 finished example</title>
+<meta name="description" content="Landing page for a one-day pour-over coffee class, built in the Chapter 24 walkthrough with accessibility set as the default from the start.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* Finished example for the Chapter 24 walkthrough. Also the source for the
+     figure in the book (keyboard focus on the Sign up button). Unlike other demos, this page has only the good
+     example because it is the walkthrough result. */
+  :root { --line:#E0D6CC; --muted:#5D4037; --brand:#1B5E20; --ink:#3E2723; --paper:#FFF8F0; }
+  * { box-sizing:border-box; }
+  body { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:var(--paper); color:var(--ink);
+         margin:0; line-height:1.65; font-size:16px; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 28px; }
+  .skip { position:absolute; left:-9999px; }
+  .skip:focus { left:8px; top:8px; background:#fff; border:2px solid var(--brand);
+                padding:8px 14px; border-radius:8px; z-index:10; }
+
+  header { border-bottom:1px solid var(--line); padding:14px 0; }
+  .brand { font-weight:700; font-size:16px; }
+
+  .hero { padding:28px 0 24px; border-bottom:1px solid var(--line); display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+  .hero > div { flex:1 1 320px; }
+  .photo { flex:0 1 340px; max-width:100%; height:auto; border-radius:12px; border:1px solid var(--line); }
+  .who { font-size:16px; color:var(--ink); }
+  .hero h1 { font-size:29px; line-height:1.35; margin:0 0 10px; letter-spacing:-.5px; }
+  .hero p { font-size:16px; color:var(--muted); margin:0 0 18px; }
+  .facts { margin:0; padding:0; list-style:none; }
+  .facts li { font-size:16px; margin:0 0 6px; }
+  .cta { display:inline-block; background:var(--brand); color:#fff; text-decoration:none;
+         font-weight:700; font-size:16px; padding:13px 30px; border-radius:10px; min-height:44px; }
+
+  main section { padding:20px 0; border-bottom:1px solid var(--line); }
+  main h2 { font-size:18px; margin:0 0 12px; }
+  .steps { margin:0; padding-left:20px; }
+  .steps li { margin:0 0 6px; }
+  .seats { width:100%; border-collapse:collapse; font-size:16px; }
+  .seats caption { text-align:left; font-size:15px; color:var(--muted); margin:0 0 8px; }
+  .seats th, .seats td { border-bottom:1px solid var(--line); padding:11px 6px; text-align:left; }
+  .seats th { font-size:15px; color:var(--muted); font-weight:600; }
+  .tag { font-size:14px; font-weight:600; border-radius:999px; padding:2px 10px; }
+  .tag.open { background:#DCEDC8; color:#1B5E20; }
+  .tag.full { background:#FFCDD2; color:#B71C1C; }
+
+  .form { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px 16px; }
+  .form .full { grid-column:1 / -1; }
+  label { display:block; font-size:16px; font-weight:600; margin:0 0 5px; }
+  input, select, textarea { width:100%; padding:11px 12px; font-size:16px; font-family:inherit;
+                  border:1px solid #8a8a93; min-height:44px; border-radius:7px; background:#fff; }
+  .hint { font-size:16px; color:var(--muted); margin:5px 0 0; }
+  .submit { background:var(--brand); color:#fff; border:0; border-radius:9px; cursor:pointer;
+            font-size:15.5px; font-weight:700; font-family:inherit; padding:12px 28px; min-height:44px; }
+  footer { padding:18px 0 30px; font-size:14px; color:var(--muted); }
+  footer a { color:var(--muted); }
+
+  /* One rule from this walkthrough: design the focus indicator instead of removing it. */
+  :focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+  @media (max-width:700px) { .form { grid-template-columns:1fr; } }
+  .req { font-weight:400; color:#5d4037; font-size:inherit; }
+  .err { font-size:16px; color:#B71C1C; margin:5px 0 0; }
+  .err:empty { display:none; }
+  .status { margin:12px 0 0; font-weight:600; color:var(--brand); }
+  .status:empty { display:none; }
+</style>
+</head>
+<body>
+<a class="skip" href="#apply">Skip to signup form</a>
+
+<header>
+  <div class="wrap"><span class="brand">Corner Café One-Day Class</span></div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Pour-over coffee class<br>for complete beginners</h1>
+        <p>Learn to brew a balanced cup at home with nothing more than a dripper and a kettle. Beans and equipment are included, and you take home what you brew.</p>
+        <p class="who"><strong>Instructor:</strong> Maya Brooks, head barista at Corner Café</p>
+        <!-- A real in-page link. Moves focus to the signup form. -->
+        <a class="cta" href="#apply">Sign up</a>
+      </div>
+      <img class="photo" src="images/class-photo.svg" width="480" height="300"
+           alt="A kettle pouring water in a thin stream over a paper dripper set on a glass carafe, with a cup waiting beside it">
+    </section>
+
+    <section aria-labelledby="h-details">
+      <h2 id="h-details">When, where, and how much</h2>
+      <ul class="facts">
+        <li><strong>When:</strong> Three sessions in March, 10:00 AM to 12:00 PM (2 hours)</li>
+        <li><strong>Where:</strong> Corner Café, upstairs room, 214 Maple Street</li>
+        <li><strong>Tuition:</strong> $45 per person, beans and equipment included</li>
+        <li><strong>Class size:</strong> 8 spots per session</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>How the class runs</h2>
+      <ol class="steps">
+        <li>Choosing beans and grinding: matching the grind size to the brew</li>
+        <li>Hands-on pouring: wetting the grounds evenly and pouring slowly</li>
+        <li>Tasting and adjusting: fixing a cup that tastes too bitter or too sour</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>Available sessions</h2>
+      <table class="seats">
+        <caption>Spots left for each March session, 10:00 AM to 12:00 PM.</caption>
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">Spots left</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>March 15</td><td>5 spots</td><td><span class="tag open">Open</span></td></tr>
+          <tr><td>March 22</td><td>0 spots</td><td><span class="tag full">Full</span></td></tr>
+          <tr><td>March 29</td><td>2 spots</td><td><span class="tag open">Open</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="apply">
+      <h2>Sign up</h2>
+      <p>Give us your name, email address, and preferred date, and add any questions or notes you have.</p>
+      <form class="form" id="signup-form" novalidate>
+        <div>
+          <label for="ap-name">Name <span class="req">(required)</span></label>
+          <input id="ap-name" type="text" autocomplete="name" required aria-describedby="ap-name-err">
+          <p class="err" id="ap-name-err"></p>
+        </div>
+        <div>
+          <label for="ap-mail">Email address <span class="req">(required)</span></label>
+          <input id="ap-mail" type="email" autocomplete="email" required aria-describedby="ap-mail-hint ap-mail-err">
+          <p class="hint" id="ap-mail-hint">We'll email you a confirmation.</p>
+          <p class="err" id="ap-mail-err"></p>
+        </div>
+        <div>
+          <label for="ap-date">Preferred date <span class="req">(required)</span></label>
+          <select id="ap-date" required aria-describedby="ap-date-hint ap-date-err">
+            <option value="">Choose a date</option>
+            <option>March 15 (5 spots left)</option>
+            <option>March 29 (2 spots left)</option>
+          </select>
+          <p class="hint" id="ap-date-hint">March 22 is full.</p>
+          <p class="err" id="ap-date-err"></p>
+        </div>
+        <div class="full">
+          <label for="ap-note">Questions or notes <span class="req">(optional)</span></label>
+          <textarea id="ap-note" rows="3"></textarea>
+        </div>
+        <div class="full">
+          <button type="submit" class="submit">Confirm signup</button>
+          <p class="status" id="signup-status" role="status"></p>
+        </div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Finished example from Chapter 24 of the book ·
+    <a href="../">Back to all demos</a> ·
+    <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a>
+  </div>
+</footer>
+<script>
+  // The figure in the book shows keyboard focus on the Sign up button. This switch reproduces that state.
+  // Nothing happens for regular visitors.
+  if (location.search.includes('focus=cta')) document.querySelector('.cta').focus();
+
+  // Signup form: errors appear as text under each field, focus goes to the first
+  // field with an error, and the result is announced through the role="status" region.
+  (function () {
+    var form = document.getElementById('signup-form');
+    var status = document.getElementById('signup-status');
+    var fields = [
+      { id: 'ap-name', check: function (v) { return v.trim() ? '' : 'Enter your name so we can save your spot.'; } },
+      { id: 'ap-mail', check: function (v) {
+          if (!v.trim()) return 'Enter your email address so we can send a confirmation. Example: name@example.com';
+          if (v.indexOf('@') < 0) return 'The email is missing an @. Example: name@example.com';
+          return ''; } },
+      { id: 'ap-date', check: function (v) { return v ? '' : 'Choose a preferred date from the list. March 22 is full.'; } }
+    ];
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      fields.forEach(function (f) {
+        var el = document.getElementById(f.id);
+        var msg = f.check(el.value);
+        document.getElementById(f.id + '-err').textContent = msg;
+        if (msg) { el.setAttribute('aria-invalid', 'true'); if (!first) first = el; }
+        else el.removeAttribute('aria-invalid');
+      });
+      if (first) { status.textContent = ''; first.focus(); return; }
+      status.textContent = '';
+      status.textContent = "Thanks! You're signed up. (This is a demo, so nothing was sent.)";
+    });
+  })();
+</script>
+</body>
+</html>

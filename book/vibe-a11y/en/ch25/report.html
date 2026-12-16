@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 25: Diagnosis results and recheck after repairs</title>
+<meta name="description" content="Compares the diagnosis results on the Chapter 25 starter code with the recheck results after repairs, grouped by root cause.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* This page is the source for the book's figure (diagnosis results compared with the recheck after repairs). */
+  body { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:#fff; color:#18181b;
+         margin:0; line-height:1.6; }
+  .shot { padding:30px 28px 34px; }
+  h1 { font-size:19px; margin:0 0 4px; }
+  .when { font-size:13px; color:#52525b; margin:0 0 20px; }
+
+  .score { display:flex; gap:18px; margin:0 0 22px; }
+  .box { flex:1; border:1px solid #e4e4e7; border-radius:12px; padding:14px 16px 16px; }
+  .box .lab { font-size:13px; color:#52525b; margin:0 0 6px; }
+  .box .num { font-size:30px; font-weight:700; margin:0; letter-spacing:-1px; }
+  .box .sub { font-size:12.5px; color:#52525b; margin:4px 0 0; }
+  .before .num { color:#b91c1c; }
+  .after .num { color:#15803d; }
+
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  caption { text-align:left; font-size:14px; font-weight:700; margin:0 0 8px; }
+  th, td { border-bottom:1px solid #e4e4e7; padding:8px 6px; text-align:left; vertical-align:top; }
+  th { font-size:12.5px; color:#52525b; font-weight:600; border-bottom:1.5px solid #d4d4d8; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .gone { color:#15803d; font-weight:700; }
+  .grp { background:#fafafa; font-weight:700; }
+  .note { font-size:12.5px; color:#52525b; margin:14px 0 0; }
+</style>
+</head>
+<body>
+<main>
+<div class="shot">
+  <h1>Green Shop Café: Accessibility check</h1>
+  <p class="when">All three pages checked with axe-core 4.13 before and after repairs. The percentage is the share of applicable axe-core rules (WCAG 2.2 Level A and AA) with no failures, across the three pages.</p>
+
+  <div class="score">
+    <div class="box before">
+      <p class="lab">Before repairs</p>
+      <p class="num">84.6%</p>
+      <p class="sub">21 issues · 2 rules</p>
+    </div>
+    <div class="box after">
+      <p class="lab">After repairs</p>
+      <p class="num">100%</p>
+      <p class="sub">0 issues</p>
+    </div>
+  </div>
+
+  <table>
+    <caption>Results grouped by root cause</caption>
+    <thead>
+      <tr><th>Root cause</th><th>What was fixed</th><th class="n">Before</th><th class="n">After</th></tr>
+    </thead>
+    <tbody>
+      <tr class="grp"><td colspan="4">Flagged by the automated check (axe-core)</td></tr>
+      <tr><td>Two color variables</td><td>--muted, --brand</td><td class="n">18</td><td class="n gone">0</td></tr>
+      <tr><td>Zoom blocked</td><td>3 viewport lines</td><td class="n">3</td><td class="n gone">0</td></tr>
+      <tr class="grp"><td colspan="4">Found by a human (not counted as failures by the check)</td></tr>
+      <tr><td>Cards and buttons built with div</td><td>Cards → a, others → button</td><td class="n">16</td><td class="n gone">0</td></tr>
+      <tr><td>Filenames used as alt text</td><td>5 menu photos, directions map</td><td class="n">10</td><td class="n gone">0</td></tr>
+      <tr><td>Focus indicator removed</td><td>outline:none → :focus-visible</td><td class="n">Global</td><td class="n gone">Fixed</td></tr>
+      <tr><td>Menu order mismatch</td><td>Removed CSS order, aligned markup</td><td class="n">3 pages</td><td class="n gone">Fixed</td></tr>
+      <tr><td>div overlay modal</td><td>&lt;dialog&gt; + showModal()</td><td class="n">1</td><td class="n gone">Fixed</td></tr>
+      <tr><td>Search field missing a label</td><td>Connected with label for</td><td class="n">1</td><td class="n gone">Fixed</td></tr>
+      <tr><td>Allergens shown by color only</td><td>Added text labels</td><td class="n">1</td><td class="n gone">Fixed</td></tr>
+      <tr><td>No heading structure</td><td>Added h1 to h3</td><td class="n">3 pages</td><td class="n gone">Fixed</td></tr>
+      <tr><td>No landmarks</td><td>header, nav, main, footer, table</td><td class="n">3 pages</td><td class="n gone">Fixed</td></tr>
+      <tr><td>Small unlabeled icons</td><td>44px + aria-label</td><td class="n">3</td><td class="n gone">Fixed</td></tr>
+    </tbody>
+  </table>
+
+  <p class="note">Twenty-one issues from two root causes were flagged by the tool. Ten more root causes, including 26 symptoms on the cards, buttons, and photos, had to be found by hand. One card component was copied across three pages, and two color variables caused eighteen low-contrast issues.</p>
+</div>
+</main>
+</body>
+</html>

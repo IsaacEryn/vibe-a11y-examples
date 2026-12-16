@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 15: Drag star rating and tap alternative — Accessible Vibe Coding</title>
+<meta name="description" content="Compares a drag-only star rating with a star rating that also works by tapping.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* This page is the source for the book's figure (an example UI with a draggable star rating and a tap alternative together). */
+  body { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:#fff; color:#111; margin:0; }
+  .compare-row { display:flex; gap:56px; justify-content:center; align-items:flex-start;
+                 padding:44px 24px; flex-wrap:wrap; min-height:470px; align-content:flex-start; }
+  .col { width:320px; }
+  .col > h2 { font-size:16px; text-align:center; margin:0 0 18px; }
+  .card { border:1px solid #d5d5d5; border-radius:12px; padding:20px 18px 22px; }
+  .card h3 { font-size:15px; margin:0 0 4px; }
+  .card .sub { font-size:13px; color:#4b5563; margin:0 0 16px; }
+
+  /* Drag-only star rating: you have to drag the handle to change the value. */
+  .track { position:relative; height:34px; touch-action:none; background:#f3f4f6; border-radius:999px; margin:0 0 10px; }
+  .fill  { position:absolute; left:0; top:0; bottom:0; width:60%; background:#fde68a; border-radius:999px; }
+  .knob  { position:absolute; left:60%; cursor:grab; top:50%; transform:translate(-50%,-50%);
+           width:26px; height:26px; border-radius:50%; background:#f59e0b;
+           box-shadow:0 1px 4px rgba(0,0,0,.25); cursor:grab; }
+  .drag-hint { font-size:12.5px; color:#6b7280; margin:0; text-align:center; }
+
+  /* Star rating with tap alternative: each star is a button. */
+  .stars { display:flex; gap:6px; justify-content:center; margin:0 0 10px; }
+  .star { width:44px; height:44px; border:1px solid #e5e7eb; border-radius:10px; background:#fff;
+          font-size:22px; line-height:1; cursor:pointer; color:#d1d5db; font-family:inherit; }
+  .star.on { color:#f59e0b; border-color:#fcd34d; background:#fffbeb; }
+  .value { font-size:13.5px; text-align:center; margin:0; color:#374151; }
+  .value b { color:#111; }
+  .caption { font-size:12.5px; color:#666; margin-top:12px; text-align:center;
+             font-family:inherit; line-height:1.6; }
+  :focus-visible { outline:3px solid #1d4ed8; outline-offset:2px; }
+
+  /* Notes below the comparison area. */
+  .below { max-width:660px; margin:0 auto; padding:0 24px 56px; line-height:1.7; }
+  .below .notice { border:1px solid #92400e; border-left-width:5px; background:#fffbeb; color:#78350f;
+                   border-radius:10px; padding:14px 18px; margin:0 0 20px; }
+  .below p { margin:0 0 14px; }
+  .below a { color:#1d4ed8; }
+  .below footer { margin-top:28px; padding-top:16px; border-top:1px solid #d4d4d8;
+                  font-size:.85rem; color:#52525b; }
+  .below footer a { color:#52525b; }
+
+  /* Visually hidden heading read by screen readers. Hidden visually only so the print capture area
+     stays unchanged (display:none would hide it from assistive technology as well). */
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+             overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  .caption code { font-family:ui-monospace,monospace; font-size:.95em; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr-only">Chapter 15: Drag star rating and tap alternative</h1>
+  <div class="compare-row">
+    <div class="col">
+      <h2>Drag-only star rating</h2>
+      <div class="card">
+        <h3>How was the class?</h3>
+        <p class="sub">Drag the handle to set your rating</p>
+        <div class="track">
+          <div class="fill"></div>
+          <div class="knob"></div>
+        </div>
+        <p class="drag-hint">← Drag to adjust →</p>
+      </div>
+      <p class="caption">People holding a phone in one hand, people with a tremor,<br>
+        and keyboard-only users cannot change the value</p>
+    </div>
+
+    <div class="col">
+      <h2>Star rating with tap alternative</h2>
+      <div class="card">
+        <h3>How was the class?</h3>
+        <p class="sub">Tap a star to set your rating</p>
+        <div class="stars" role="group" aria-label="Choose a star rating">
+          <button type="button" class="star on" aria-pressed="true" aria-label="1 star">★</button>
+          <button type="button" class="star on" aria-pressed="true" aria-label="2 stars">★</button>
+          <button type="button" class="star on" aria-pressed="true" aria-label="3 stars">★</button>
+          <button type="button" class="star" aria-pressed="false" aria-label="4 stars">★</button>
+          <button type="button" class="star" aria-pressed="false" aria-label="5 stars">★</button>
+        </div>
+        <p class="value">Current: <b>3/5</b> · Tap a star or use the ← → keys</p>
+      </div>
+      <p class="caption">You can do the same thing by tapping<br>
+        Each star is 44×44 px, easy to reach with one hand</p>
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="notice">
+      <p><strong>"Drag-only star rating" is an intentionally broken teaching example.</strong>
+         Dragging is the only way to change the value. Precise dragging creates a barrier for
+         users with a tremor, users holding a phone in one hand, and users relying on a keyboard
+         or switch.</p>
+    </div>
+    <p>WCAG SC 2.5.7 (Dragging Movements) says every action done by dragging must also have
+       <strong>a way that works without dragging</strong>. It does not ask you to remove dragging,
+       only to let people do the same thing by tapping. In "Star rating with tap alternative,"
+       you can tap any star or change the rating with the arrow keys.</p>
+    <p>Notice the target size as well. Each star is 44×44 px. WCAG SC 2.5.8 sets a minimum
+       of 24×24 px, and a comfortable touch target on mobile is around 44 px. Chapter 15 of the book covers this.</p>
+    <p><a href="../">Back to all demos</a> ·
+       <a href="no-zoom.html">View screen with zoom blocked</a> ·
+       <a href="ok-zoom.html">View screen with zoom unlocked</a></p>
+    <footer>
+      <cite>Accessible Vibe Coding</cite> companion demo ·
+      <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a>
+    </footer>
+  </div>
+</main>
+
+<script>
+  /* "Drag-only star rating" deliberately supports dragging only. The value changes only when
+     you press and move the handle, not with a single tap or keyboard. That is the point of this example. */
+  (function () {
+    var track = document.querySelector('.track');
+    var fill = track.querySelector('.fill');
+    var knob = track.querySelector('.knob');
+    var dragging = false;
+
+    knob.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      knob.setPointerCapture(e.pointerId);
+      knob.style.cursor = 'grabbing';
+    });
+    knob.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var r = track.getBoundingClientRect();
+      var pct = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+      fill.style.width = pct + '%';
+      knob.style.left = pct + '%';
+    });
+    knob.addEventListener('pointerup', function () {
+      dragging = false;
+      knob.style.cursor = 'grab';
+    });
+  })();
+
+  /* "Star rating with tap alternative" works as described. Tapping a star sets the rating,
+     and arrow keys change it too. Updates are conveyed via aria-pressed and the status line below. */
+  (function () {
+    var stars = Array.prototype.slice.call(document.querySelectorAll('.star'));
+    var value = document.querySelector('.value');
+    if (!stars.length) return;
+
+    function set(n) {
+      stars.forEach(function (b, i) {
+        var on = i < n;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      value.innerHTML = 'Current: <b>' + n + '/5</b> · Tap a star or use the \u2190 \u2192 keys';
+    }
+
+    stars.forEach(function (b, i) {
+      b.addEventListener('click', function () { set(i + 1); });
+      b.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        var next = Math.min(stars.length - 1, Math.max(0, i + step));
+        stars[next].focus();
+        set(next + 1);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

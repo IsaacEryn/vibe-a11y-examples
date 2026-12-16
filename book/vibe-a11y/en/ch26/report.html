@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 26: First audit report</title>
+<meta name="description" content="An audit report of seven sample pages from the Year 1 site, turning the issues into a repair plan grouped by cause.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* This page is the source for the figure in the book (the first audit report and a repair plan grouped by cause). */
+  body { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:#fff; color:#18181b;
+         margin:0; line-height:1.6; }
+  .shot { padding:28px 28px 32px; }
+  h1 { font-size:19px; margin:0 0 4px; }
+  .when { font-size:13px; color:#52525b; margin:0 0 18px; }
+
+  .kpi { display:flex; gap:14px; margin:0 0 20px; }
+  .kpi div { flex:1; border:1px solid #e4e4e7; border-radius:10px; padding:11px 13px; }
+  .kpi .lab { font-size:12.5px; color:#52525b; margin:0 0 4px; }
+  .kpi .num { font-size:23px; font-weight:700; margin:0; letter-spacing:-.5px; }
+
+  table { width:100%; border-collapse:collapse; font-size:13px; margin:0 0 18px; }
+  caption { text-align:left; font-size:14px; font-weight:700; margin:0 0 7px; }
+  th, td { border-bottom:1px solid #e4e4e7; padding:7px 6px; text-align:left; vertical-align:top; }
+  th { font-size:12px; color:#52525b; font-weight:600; border-bottom:1.5px solid #d4d4d8; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .sev { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:999px; white-space:nowrap; }
+  .s1 { background:#fee2e2; color:#991b1b; }
+  .s2 { background:#fef3c7; color:#92400e; }
+  .how { font-size:11.5px; color:#52525b; }
+  .kind { font-size:11.5px; padding:1px 7px; border-radius:999px; white-space:nowrap; }
+  .k-code { background:#e0e7ff; color:#3730a3; }
+  .k-cont { background:#fce7f3; color:#9d174d; }
+  .note { font-size:12.5px; color:#52525b; margin:0; }
+</style>
+</head>
+<body>
+<main>
+<div class="shot">
+  <h1>Green Shop Café: First accessibility audit</h1>
+  <p class="when">7 of 13 pages sampled: Home, Menu, Announcements list, Announcement (summer drinks), Class overview, Class booking, and Booking confirmation. Checked with axe-core 4.13. The pass rate is the share of applicable axe-core rules (WCAG 2.2 Level A and AA) with no failures, across the seven pages.</p>
+
+  <div class="kpi">
+    <div><p class="lab">Pages sampled</p><p class="num">7</p></div>
+    <div><p class="lab">Issues</p><p class="num">108</p><p class="lab">46 flagged by axe-core 4.13, 62 found by manual review</p></div>
+    <div><p class="lab">Root causes</p><p class="num">14</p></div>
+    <div><p class="lab">axe-core rule pass rate</p><p class="num">86.7%</p></div>
+  </div>
+
+  <table>
+    <caption>Repair plan: issues grouped by cause</caption>
+    <thead>
+      <tr><th>Order</th><th>Cause</th><th>Type</th><th>Fixed across</th><th class="n">Count</th><th>Severity</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="n">1</td><td>Class booking and menu search fields have no labels<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Core task · class booking form, Menu</td>
+          <td class="n">4</td><td><span class="sev s1">Blocker</span></td></tr>
+      <tr><td class="n">2</td><td>Cards and buttons use divs and can't be activated by keyboard<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Shared components · 8 pages</td>
+          <td class="n">16</td><td><span class="sev s1">Blocker</span></td></tr>
+      <tr><td class="n">3</td><td>Focus indicator removed for every element<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Shared styles · 13 pages</td>
+          <td class="n">7</td><td><span class="sev s1">Blocker</span></td></tr>
+      <tr><td class="n">4</td><td>Home page notice opens in a div overlay, not a dialog<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Home</td>
+          <td class="n">1</td><td><span class="sev s1">Blocker</span></td></tr>
+      <tr><td class="n">5</td><td>Class availability and menu allergens shown by color alone<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Class overview, Menu</td>
+          <td class="n">4</td><td><span class="sev s1">Blocker</span></td></tr>
+      <tr><td class="n">6</td><td>Menu links reach the keyboard in a different order than on screen<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Shared header · 13 pages</td>
+          <td class="n">7</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">7</td><td>No headings or landmarks on any page<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Page template · 13 pages</td>
+          <td class="n">7</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">8</td><td>Two color variables (--muted, --brand) have insufficient contrast<br><span class="how">Flagged by axe-core</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Shared styles · 13 pages</td>
+          <td class="n">35</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">9</td><td>NEW badge has insufficient contrast<br><span class="how">Flagged by axe-core</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Badge style · 2 pages</td>
+          <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">10</td><td>Zoom is blocked in viewport settings<br><span class="how">Flagged by axe-core</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Shared head · 13 pages</td>
+          <td class="n">7</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">11</td><td>Filenames used as alt text on menu and class cards<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Card component · 4 pages</td>
+          <td class="n">10</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">12</td><td>Alt text on announcement and banner images<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-cont">Content</span></td><td>5 announcements + 2 banners</td>
+          <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">13</td><td>An announcement marks new items with low-contrast red text alone<br><span class="how">Flagged by axe-core</span></td>
+          <td><span class="kind k-cont">Content</span></td><td>Announcement (summer drinks)</td>
+          <td class="n">1</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">14</td><td>Pagination numbers built with spans<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Announcements list</td>
+          <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
+    </tbody>
+  </table>
+
+  <p class="note"><strong>Code fixes don't stop content problems.</strong> Items 12 and 13 return every time an admin
+     posts a new announcement. Some posts leave the raw filename in place, some leave the alt text empty on
+     an informative image, some say only "Photo of summer drinks," and some mark new items with red text alone.
+     The real fix is on the upload screen: make the alt text field required, and don't offer text color as a way to mark meaning.</p>
+</div>
+</main>
+</body>
+</html>

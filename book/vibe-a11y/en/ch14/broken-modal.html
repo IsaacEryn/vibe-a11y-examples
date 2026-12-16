@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 14: Half-finished modal (bad example) — Accessible Vibe Coding</title>
+<meta name="description" content="A modal where focus never moves inside and Esc does not close it. Try it yourself with a keyboard.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../assets/theme.js"></script>
+<style>
+  /* Intentional issue on this page: a modal built with divs.
+     Focus never moves inside, Esc does not close it, and focus does not return when it closes. */
+  .overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.55); }
+  .overlay.open { display:flex; align-items:center; justify-content:center; padding:20px; }
+  .box { background:var(--bg); color:var(--ink); border-radius:12px; padding:28px; max-width:400px; }
+  .box h2 { margin-top:0; font-size:1.1rem; }
+  .box p:last-of-type { margin-bottom:0; }
+</style>
+</head>
+<body>
+
+<!-- Intentional issue: the modal is placed near the top of the DOM.
+     Because focus does not move into it when it opens, pressing Tab moves focus
+     behind it (outside the modal), even though only the modal is visible on screen. -->
+<div class="overlay" id="overlay">
+  <div class="box">
+    <h2>Are you sure you want to cancel?</h2>
+    <p>Canceling will remove your reservation.</p>
+    <p><button type="button" class="subtle" id="closeBtn">Close</button></p>
+  </div>
+</div>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <p class="topnav"><a href="../">Back to all demos</a></p>
+  <h1>Chapter 14 — Half-finished modal</h1>
+  <div class="notice">
+    <p><strong>This is an intentionally broken teaching example.</strong>
+       This half-finished modal looks fine visually, but you cannot operate it with a keyboard.
+       Do not build modals like this in a real product.</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="try">
+    <h2>Try this</h2>
+    <ol>
+      <li>Press <kbd>Tab</kbd> to reach the <strong>Cancel reservation</strong> button, then
+          press <kbd>Enter</kbd> to open the modal.</li>
+      <li>While the modal is open, press <kbd>Tab</kbd>.
+          Focus <strong>does not move into</strong> the modal.
+          It moves through the page behind it, which you can't see.</li>
+      <li>Press <kbd>Esc</kbd>. It does not close.</li>
+      <li>Close it with a mouse, then press <kbd>Tab</kbd>.
+          Focus starts over from the top of the page instead of returning to the button that opened it.</li>
+    </ol>
+  </div>
+
+  <div class="stage" style="text-align:center">
+    <button type="button" id="openBtn">Cancel reservation</button>
+  </div>
+
+  <p>The modal is floating on screen, yet focus is still on the page behind it.
+     Keyboard users are left navigating what they cannot see, and <kbd>Esc</kbd> does nothing.
+     Chapter 14 of the book covers what is missing here.</p>
+
+  <nav class="pager" aria-label="Related demos">
+    <a href="ok-modal.html">Compare with the fixed modal</a>
+  </nav>
+</main>
+
+<footer>
+  <p><cite>Accessible Vibe Coding</cite> companion demo ·
+     <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a></p>
+</footer>
+
+<script>
+  // Intentionally incomplete code.
+  // No focus movement on open, no Esc handling, and no focus return on close.
+  document.getElementById('openBtn').addEventListener('click', function () {
+    document.getElementById('overlay').classList.add('open');
+  });
+  document.getElementById('closeBtn').addEventListener('click', function () {
+    document.getElementById('overlay').classList.remove('open');
+  });
+</script>
+</body>
+</html>

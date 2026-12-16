@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9: Try the Real Button (good example) — Accessible Vibe Coding</title>
+<meta name="description" content="Looks identical to the fake button, but built with a button element. Keyboard reachability and role announcement come built in.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../assets/theme.js"></script>
+<style>
+  /* Styled to look identical to the fake button,
+     showing that the only difference is the code. */
+  .submit-btn {
+    display: inline-block;
+    border: 0;
+    cursor: pointer;
+    padding: 14px 44px;
+    min-height: 0;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <p class="topnav"><a href="../">Back to all demos</a></p>
+  <h1>Chapter 9: Try the Real Button</h1>
+  <div class="notice ok">
+    <p><strong>This is the good example.</strong>
+       It looks identical to the fake button. Only the code changed to <code>&lt;button&gt;</code>.</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="try">
+    <h2>Try this</h2>
+    <ol>
+      <li>Press <kbd>Tab</kbd>. Focus lands on the button and the focus ring appears.</li>
+      <li>While it has focus, press <kbd>Enter</kbd> or <kbd>Space</kbd>. It activates.</li>
+      <li>Listen with a screen reader such as VoiceOver and you hear "Submit, button."</li>
+    </ol>
+  </div>
+
+  <div class="stage">
+    <button type="button" class="submit-btn" onclick="alert('Submitted, however you activated it.')">Submit</button>
+  </div>
+
+  <p>Only one tag changed. Keyboard reachability, role announcement,
+     and <kbd>Enter</kbd> and <kbd>Space</kbd> support all come for free.</p>
+
+  <nav class="pager" aria-label="Related demos">
+    <a href="bad.html">Try the fake button</a>
+    <a href="compare.html">Compare both buttons side by side</a>
+  </nav>
+</main>
+
+<footer>
+  <p><cite>Accessible Vibe Coding</cite> companion demo ·
+     <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a></p>
+</footer>
+</body>
+</html>

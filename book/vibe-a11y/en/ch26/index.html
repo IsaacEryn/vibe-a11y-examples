@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 26 walkthrough: Year 1 in production</title>
+<meta name="description" content="A café site where issues piled up as announcements and banners accumulated. Target site for the Chapter 26 Audit and Improve exercise.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <p class="topnav"><a href="../">Back to all demos</a></p>
+  <h1>Chapter 26 walkthrough: Year 1 in production</h1>
+  <p class="lede">This is the café site from Chapter 25 after a year in production.
+     It has grown to 13 pages with five announcements, two banners, and a class
+     booking flow. Checking every page by hand is starting to feel impractical,
+     and that is where this exercise begins.</p>
+</header>
+
+<main id="main">
+
+  <h2>Open the target site</h2>
+  <nav class="pager" aria-label="Target site">
+    <a href="site/index.html">Open the Year 1 site</a>
+    <a href="site.zip" download>Download folder (zip)</a>
+  </nav>
+
+  <h2>Page structure</h2>
+  <p>Before you pick a sample, sort the pages by template type. This site has four types.</p>
+  <table>
+    <caption>Templates and pages in the Year 1 site</caption>
+    <thead>
+      <tr><th scope="col">Template</th><th scope="col">Pages</th><th scope="col">Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Common pages</td><td>Home, Menu, Directions</td><td>Every visitor passes through these</td></tr>
+      <tr><td>Announcements</td><td>1 list + 5 detail pages</td><td>Content keeps piling up</td></tr>
+      <tr><td>Core tasks</td><td>Class overview → Class booking → Confirmation</td><td>If this breaks, revenue stops</td></tr>
+      <tr><td>States and variations</td><td>No search results</td><td>Screens you rarely see day to day</td></tr>
+    </tbody>
+  </table>
+
+  <div class="notice">
+    <p><strong>This is a teaching example with deliberate issues.</strong> The
+       problems from the Chapter 25 starter code are still here, and a year of
+       live updates has layered new ones on top. Do not copy this code into a
+       real project.</p>
+  </div>
+
+  <h2>What to look for in this exercise</h2>
+  <p>The distinction emphasized in Chapter 26 appears right here in this site:
+     <strong>problems fixed in code</strong> and <strong>problems fixed in
+     process</strong>.</p>
+  <ul>
+    <li><strong>Code problems.</strong> The card component, the shared styles
+      (two color variables and the removed focus indicator), the header and page
+      template, disabled zoom, and pagination. Fix each one once, and every page
+      that uses it improves together.</li>
+    <li><strong>Content problems.</strong> The alt text on images added whenever
+      an admin posts an announcement. Some announcements use the raw filename,
+      some leave alt text empty on informative images, and others use vague text
+      like "Photo of summer drinks" that tells you nothing. One also marks new menu
+      items with red text alone. Even if you fix the code,
+      the same problem will return in next month's announcement.</li>
+  </ul>
+  <p>How to stop that second category from coming back is the final question of
+     this chapter. The upload-screen request from Chapter 10 is your hint.</p>
+
+  <h2>Exercise steps</h2>
+  <ol>
+    <li><strong>Pick your sample.</strong> Do not check all 13 pages. Draw a
+      representative sample using the five groups from Chapter 20, and flag the
+      pages whose content changes often.</li>
+    <li><strong>Run your first audit.</strong> Run automated checks on your
+      sample, then walk through one core task (class booking) yourself with the
+      five-minute check and a screen reader.</li>
+    <li><strong>Run an improvement sprint.</strong> Hand all per-page results to
+      the AI at once so it looks for root causes that cut across pages first.</li>
+    <li><strong>Keep it from sliding back.</strong> Record your baseline and set
+      up scheduled checks.</li>
+  </ol>
+
+  <nav class="pager" aria-label="Related pages">
+    <a href="report.html">Example first audit report</a>
+    <a href="../ch25/">Chapter 25 walkthrough: Taking over a half-built site</a>
+    <a href="../">Back to all demos</a>
+  </nav>
+</main>
+
+<footer>
+  <p><cite>Accessible Vibe Coding</cite> companion demo ·
+     <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a></p>
+</footer>
+</body>
+</html>

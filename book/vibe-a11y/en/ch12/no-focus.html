@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 12: A screen with focus erased and the Tab order thrown off (bad example) — Accessible Vibe Coding</title>
+<meta name="description" content="A screen with the focus indicator erased and the Tab order thrown off. Try navigating it with your keyboard.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../assets/theme.js"></script>
+<style>
+  /* Two intentional issues on this page.
+     They are scoped to the dashed box (.stage), leaving the rest of the page working normally. */
+
+  /* Issue 1: The focus indicator is removed, a common CSS reset habit. */
+  .stage :focus { outline: none; }
+  .stage :focus-visible { outline: none; }
+
+  /* Issue 2: The visual order on screen is Name → Email → Sign up,
+     but the DOM order is reversed, so Tab starts at Sign up. */
+  .f-name   { order: 1; }
+  .f-email  { order: 2; }
+  .f-submit { order: 3; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <p class="topnav"><a href="../">Back to all demos</a></p>
+  <h1>Chapter 12 — A screen with focus erased and the Tab order thrown off</h1>
+  <div class="notice">
+    <p><strong>This is an intentionally broken teaching example.</strong>
+       Inside the dashed box below, the focus indicator has been erased and the <kbd>Tab</kbd> order is scrambled.
+       Do not build a real site this way.</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="try">
+    <h2>Try this</h2>
+    <ol>
+      <li>Take your hand off the mouse and press only the <kbd>Tab</kbd> key.</li>
+      <li>Once focus enters the dashed box, you <strong>cannot see</strong> where you are.</li>
+      <li>Keep pressing Tab and count the order. It does not match the visual order on screen.</li>
+    </ol>
+  </div>
+
+  <div class="stage">
+    <h2>Class registration</h2>
+    <div class="fields">
+      <!-- The DOM order is Sign up → Email → Name, but CSS order reverses it visually on screen -->
+      <div class="f-submit"><button type="button" onclick="alert('Thanks! You\'re signed up.')">Sign up</button></div>
+      <div class="f-email">
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email">
+      </div>
+      <div class="f-name">
+        <label for="name">Name</label>
+        <input id="name" type="text" autocomplete="name">
+      </div>
+    </div>
+  </div>
+
+  <p>Without a focus indicator, keyboard users cannot tell where they are on the page.
+     When the <kbd>Tab</kbd> order is scrambled as well, they get lost even while looking at the screen.
+     Chapter 12 of the book explains what goes wrong here and why.</p>
+
+  <nav class="pager" aria-label="Related demos">
+    <a href="ok-focus.html">Compare with the fixed version</a>
+  </nav>
+</main>
+
+<footer>
+  <p><cite>Accessible Vibe Coding</cite> companion demo ·
+     <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a></p>
+</footer>
+</body>
+</html>

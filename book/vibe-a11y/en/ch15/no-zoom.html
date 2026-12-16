@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Intentional problem on this page: a viewport setting that blocks zoom.
+     It blocks pinch zoom in many browsers, including Chrome on Android.
+     iOS Safari ignores this setting for accessibility reasons, but this code still should not be used. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Chapter 15: Screen with zoom blocked (bad example) — Accessible Vibe Coding</title>
+<meta name="description" content="A mobile screen with zoom blocked. Open it on your phone and spread two fingers to try zooming in.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../assets/theme.js"></script>
+<style>
+  /* Small text and a small target are included so you can feel how frustrating blocked zoom is.
+     Both of these are intentional problems too. */
+  .fine { font-size: 12px; color: var(--ink-soft); }
+  .tiny-btn {
+    display: inline-block;
+    padding: 2px 6px;
+    font-size: 12px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--bg);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <p class="topnav"><a href="../">Back to all demos</a></p>
+  <h1>Chapter 15 — Screen with zoom blocked</h1>
+  <div class="notice">
+    <p><strong>This page is an intentionally broken teaching example.</strong> It has three problems.</p>
+    <p>The viewport blocks zoom (<code>user-scalable=no</code>),
+       "View full terms" below looks like a button but is a <code>&lt;span&gt;</code> so you cannot activate it with a keyboard,
+       and its target size is smaller than the minimum (24×24 px).</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="try">
+    <h2>Try this</h2>
+    <ol>
+      <li>Open this page <strong>on your phone</strong>.</li>
+      <li>Try zooming in on the small text below by <strong>spreading two fingers</strong>.
+          On an iPhone, it still zooms in. By default, Chrome on Android won't zoom.
+          The book explains why the same code behaves differently.</li>
+      <li>If you don't have a phone handy, open device mode (mobile emulation) in your desktop browser's developer tools
+          and inspect how the viewport setting is applied.</li>
+      <li>Try reaching "View full terms" with the <kbd>Tab</kbd> key. You cannot reach it.</li>
+    </ol>
+  </div>
+
+  <div class="stage">
+    <h2>Reservation details</h2>
+    <p class="fine">You can change your reservation up to 24 hours before your visit; changes after that may incur a fee.
+       Parking is available on level B2 of the building, and you can pick up a parking validation ticket at the front counter.
+       Pets are welcome on the patio only.</p>
+    <p><span class="tiny-btn">View full terms</span> <span class="fine">Please read</span></p>
+  </div>
+
+  <p>For a low-vision user, zoom isn't a preference. It may be the only way to read the page.
+     The same is true for many older users. A single line in the viewport tag takes that away.
+     Chapter 15 of the book explains what to fix and how.</p>
+
+  <nav class="pager" aria-label="Related demos">
+    <a href="ok-zoom.html">Compare with the screen where zoom works</a>
+  </nav>
+</main>
+
+<footer>
+  <p><cite>Accessible Vibe Coding</cite> companion demo ·
+     <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a></p>
+</footer>
+</body>
+</html>

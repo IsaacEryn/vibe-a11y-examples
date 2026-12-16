@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 25 walkthrough: Taking over a half-built site</title>
+<meta name="description" content="Starter code for the Chapter 25 walkthrough: take over and finish a neighborhood café site with accessibility issues planted on purpose.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <p class="topnav"><a href="../">Back to all demos</a></p>
+  <h1>Chapter 25 walkthrough: Taking over a half-built site</h1>
+  <p class="lede">A promotional site for a neighborhood café. Three pages (Home, Menu, and Directions)
+     are already built, leaving only the reservation inquiry form. At first glance it looks fine,
+     but problems of the kinds covered in Parts 2 and 3 have been planted on purpose throughout the code.</p>
+</header>
+
+<main id="main">
+
+  <h2>Get the starter code</h2>
+  <p>Download the whole folder and open it in your AI coding tool.</p>
+  <nav class="pager" aria-label="Starter code">
+    <a href="start.zip" download>Download starter code (ZIP)</a>
+    <a href="start/index.html">Preview in your browser first</a>
+  </nav>
+  <p>There are five items: <code>index.html</code>, <code>menu.html</code>,
+     <code>location.html</code>, <code>style.css</code>, and an empty
+     <code>images/</code> folder where the photos would go. The photo files were left out on purpose,
+     because a page whose images don't load is a good place to check alt text.</p>
+
+  <div class="notice">
+    <p><strong>This starter code is broken on purpose for teaching.</strong> Do not copy and
+       use this code as is. We won't tell you in advance what was planted.
+       Finding the issues is part of the practice.</p>
+  </div>
+
+  <h2>Walkthrough steps</h2>
+  <ol>
+    <li><strong>Stop the bleeding.</strong> Before you fix anything, put your rules file into the project.
+      Copy and use the <a href="../rules/">rule set</a>.</li>
+    <li><strong>Diagnose.</strong> Run the diagnosis prompt from Chapter 25 of the book with your AI,
+      run an automated testing tool once, and walk through the site yourself using the five-minute check. Putting all three together is triangulation.</li>
+    <li><strong>Repair by root cause.</strong> Count root causes, not symptoms. A single card component
+      is copied across all three pages.</li>
+    <li><strong>Build the new feature under the rules.</strong> Add the reservation inquiry form.</li>
+    <li><strong>Recheck.</strong> Then compare your results against the walkthrough notes below.</li>
+  </ol>
+
+  <h2>After you finish repairing</h2>
+  <p>The walkthrough notes list every planted issue. Try finding them yourself before
+     opening the page.</p>
+  <nav class="pager" aria-label="Walkthrough notes">
+    <a href="answers.html">View walkthrough notes: full list of planted issues</a>
+    <a href="report.html">Compare diagnosis results and post-repair recheck</a>
+    <a href="fixed/index.html">Open the repaired version</a>
+  </nav>
+  <p>The repaired version has zero issues reported by the automated check. Compare it with your own results once you finish.</p>
+
+  <h2>Note</h2>
+  <p>Automated testing alone catches only about half of the issues. You have to find the rest with your keyboard and eyes,
+     and that experience is the point of this walkthrough. It is the other half discussed in Chapters 18 and 23 of the book.</p>
+</main>
+
+<footer>
+  <p><cite>Accessible Vibe Coding</cite> companion demo ·
+     <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a></p>
+</footer>
+</body>
+</html>

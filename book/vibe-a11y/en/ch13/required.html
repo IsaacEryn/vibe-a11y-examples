@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Compare a form that marks required fields with only an asterisk against a form that also states them in words.">
+<title>Chapter 13: Required field markers compared — Accessible Vibe Coding</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  /* Page for print figure (Figure 13-2). The comparison area at the top is the capture target. */
+  body { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:#fff; color:#111; margin:0; }
+  .compare-row { display:flex; gap:56px; justify-content:center; align-items:flex-start;
+                 padding:44px 24px 8px; }
+  .col { width:320px; }
+  .col > h2 { font-size:16px; text-align:center; margin:0 0 18px; }
+  .ask { font-size:12.5px; color:#555; text-align:center; margin:0 0 18px; }
+  .form { border:1px solid #d5d5d5; border-radius:12px; padding:20px 18px 22px; }
+  .field { margin:0 0 14px; }
+  label { display:block; font-size:13.5px; font-weight:600; margin:0 0 6px; }
+  .star { color:#dc2626; }
+  .req  { font-weight:400; color:#555; }
+  input { width:100%; box-sizing:border-box; padding:9px 11px; font-size:14px;
+          font-family:inherit; border:1px solid #9ca3af; border-radius:7px; background:#fff; }
+  .send { width:100%; padding:11px; border-radius:8px; border:0; cursor:pointer;
+          background:#1d4ed8; color:#fff; font-size:15px; font-weight:700; font-family:inherit; }
+  .form :focus-visible { outline:3px solid #1d4ed8; outline-offset:2px; }
+  .caption { font-size:12.5px; color:#666; margin-top:12px; text-align:center; line-height:1.6; }
+  .caption code { font-family:ui-monospace,monospace; font-size:.95em; }
+  .below { max-width:640px; margin:0 auto; padding:8px 24px 56px; line-height:1.7; }
+  .below .notice { border:1px solid #92400e; border-left-width:5px; background:#fffbeb; color:#78350f;
+                   border-radius:10px; padding:14px 18px; margin:0 0 20px; }
+  .below p { margin:0 0 14px; }
+  .below a { color:#1d4ed8; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+             overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="sr-only">Chapter 13: Required field markers compared</h1>
+  <div class="compare-row">
+    <div class="col">
+      <h2>Form with only an asterisk</h2>
+      <p class="ask">Nowhere does it explain what the asterisk means</p>
+      <div class="form">
+        <div class="field">
+          <label for="a-name">Name <span class="star">*</span></label>
+          <input id="a-name" type="text">
+        </div>
+        <div class="field">
+          <label for="a-tel">Phone number <span class="star">*</span></label>
+          <input id="a-tel" type="tel">
+        </div>
+        <div class="field">
+          <label for="a-memo">Special requests</label>
+          <input id="a-memo" type="text">
+        </div>
+        <button type="button" class="send">Sign up</button>
+      </div>
+      <p class="caption">A single red <code>*</code> · without color, the emphasis disappears<br>
+        Screen readers announce only "star" or skip it altogether</p>
+    </div>
+
+    <div class="col">
+      <h2>Form that also says it in words</h2>
+      <p class="ask">Required and optional fields are stated in words</p>
+      <div class="form">
+        <div class="field">
+          <label for="b-name">Name <span class="req">(required)</span></label>
+          <input id="b-name" type="text" required>
+        </div>
+        <div class="field">
+          <label for="b-tel">Phone number <span class="req">(required)</span></label>
+          <input id="b-tel" type="tel" required>
+        </div>
+        <div class="field">
+          <label for="b-memo">Special requests <span class="req">(optional)</span></label>
+          <input id="b-memo" type="text">
+        </div>
+        <button type="button" class="send">Sign up</button>
+      </div>
+      <p class="caption">"(required)" text inside the label + <code>required</code> attribute<br>
+        Both sight and sound convey the same information</p>
+    </div>
+  </div>
+
+  <div class="below">
+    <div class="notice">
+      <p><strong>"Form with only an asterisk" is a teaching example that follows a common convention.</strong>
+         Not everyone knows what an asterisk means, and relying on color alone for emphasis
+         means that emphasis disappears for people who can't tell certain colors apart.</p>
+    </div>
+    <p>"Form that also says it in words" puts "(required)" as text inside the label and adds the <code>required</code>
+       attribute. If nearly every field in a form is required, marking only the exceptions with "(optional)" is
+       cleaner. Chapter 13 of the book covers this.</p>
+    <p><a href="../">Back to all demos</a> ·
+       <a href="compare.html">View placeholder comparison</a> ·
+       <a href="error.html">View error message comparison</a></p>
+  </div>
+</main>
+</body>
+</html>

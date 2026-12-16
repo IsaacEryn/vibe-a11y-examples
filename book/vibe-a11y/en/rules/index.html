@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility starter rule set — Accessible Vibe Coding</title>
+<meta name="description" content="A web accessibility rule set to paste into your AI rules file. The full rule set from Chapter 8 of the book.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <p class="topnav"><a href="../">All demos</a></p>
+  <h1>Accessibility starter rule set</h1>
+  <p class="lede">The rules you build in Chapter 8 of the book. Paste the whole set into your project's AI rules file.</p>
+</header>
+
+<main id="main">
+  <p>Paste these rules into the file your AI coding tool reads every time (CLAUDE.md, AGENTS.md, Cursor Rules, and so on).
+     Once they are in place, the AI reads them every time it builds a screen.
+     Chapter 8 of the book explains why each rule is written the way it is.</p>
+
+  <p class="copy-status" role="status" aria-live="polite" id="copy-status"></p>
+
+<section class="snippet" id="rules">
+  <div class="snippet-head">
+    <h2>Full rule set</h2>
+    <button type="button" class="subtle" data-copy="rules-text">Copy all</button>
+  </div>
+  <pre id="rules-text">## Accessibility rules (apply to all UI work)
+
+Every feature in this project must work for keyboard-only users and screen
+reader users. Follow the rules below without exception.
+
+### Structure
+- Clickable elements: use &lt;button&gt; for actions and &lt;a href&gt; for navigation.
+  Never use div or span with onclick. Never imitate a button with role and
+  tabindex.
+- Use headings &lt;h1&gt; to &lt;h6&gt; in order. Never skip a heading level for styling.
+- Build the page structure with &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, and &lt;footer&gt;
+  landmarks.
+
+### Images and color
+- Give every &lt;img&gt; an alt attribute. If an image carries information,
+  describe it. If it&#x27;s decorative, use alt=&quot;&quot; (empty). Never put a file name
+  in alt.
+- Keep the contrast ratio between text and its background at 4.5:1 or higher
+  (3:1 for large text).
+- Never show a state with color alone. Pair color with an icon or text.
+
+### Forms and interaction
+- Connect a &lt;label&gt; to every input field. Never use a placeholder in place
+  of a label.
+- Show error messages as text and connect each one to its field.
+- When a modal opens, move focus into it. When it closes, return focus to
+  the element that opened it. Esc must close it.
+- Never remove the focus indicator (outline). Restyling it is fine;
+  removing it is not.
+
+### Mobile, motion, and document
+- Never block zoom in the viewport (no user-scalable=no, no maximum-scale).
+- Never use a positive tabindex. Size text in rem, with body text at
+  1rem (16px) or larger.
+- Include prefers-reduced-motion handling in every animation.
+- Set lang on &lt;html&gt; to the page&#x27;s language (e.g., lang=&quot;en&quot;) and give every
+  page a &lt;title&gt; that describes it.
+- Never signal a screen update only visually. Announce status messages
+  with role=&quot;status&quot; as well.
+
+### How to work
+- After writing UI code, check it against these rules yourself. This includes
+  edits to existing code. Fix any issue you find, and show what you checked
+  in your response.</pre>
+</section>
+</main>
+
+<footer>
+  <p>This page is generated from <a href="https://github.com/IsaacEryn/vibe-a11y-examples/blob/main/book/vibe-a11y/en/rules/accessibility-rules.md">rules/accessibility-rules.md</a>. To change its content, edit that source file.</p>
+  <p><cite>Accessible Vibe Coding</cite> companion demos ·
+     <a href="https://github.com/IsaacEryn/vibe-a11y-examples">GitHub repository</a></p>
+</footer>
+
+<script src="../assets/copy.js" defer></script>
+</body>
+</html>

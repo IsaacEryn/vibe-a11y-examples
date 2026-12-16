@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9: Try the Fake Button (bad example) — Accessible Vibe Coding</title>
+<meta name="description" content="Try clicking a fake button built with a div and see why a keyboard cannot reach it.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../assets/theme.js"></script>
+<style>
+  /* This is the intentional problem on this page.
+     It looks like a button, but it is a div, not a button element. */
+  .submit-btn {
+    display: inline-block;
+    cursor: pointer;
+    padding: 14px 44px;
+    border-radius: 10px;
+    background: #4f46e5;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <p class="topnav"><a href="../">Back to all demos</a></p>
+  <h1>Chapter 9: Try the Fake Button</h1>
+  <div class="notice">
+    <p><strong>This is an intentionally broken teaching example.</strong>
+       The button inside the dashed box below is built with <code>&lt;div onclick&gt;</code>.
+       Do not build buttons like this in a real product.</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="try">
+    <h2>Try this</h2>
+    <ol>
+      <li>Click the button with your mouse. It works fine.</li>
+      <li>Now take your hand off the mouse and press the <kbd>Tab</kbd> key.
+          You <strong>cannot reach</strong> the button.</li>
+      <li>If you have a screen reader, turn it on. It gives no indication that this can be pressed.</li>
+    </ol>
+  </div>
+
+  <div class="stage">
+    <!-- Intentional bad example: a fake button built with a div -->
+    <div class="submit-btn" onclick="alert('Submitted. With a mouse, anyway.')">Submit</div>
+  </div>
+
+  <p>See what happened? Chapter 9 of the book explains what is different and why.</p>
+
+  <nav class="pager" aria-label="Related demos">
+    <a href="good.html">Try the real button</a>
+    <a href="compare.html">Compare both buttons side by side</a>
+  </nav>
+</main>
+
+<footer>
+  <p><cite>Accessible Vibe Coding</cite> companion demo ·
+     <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a></p>
+</footer>
+</body>
+</html>

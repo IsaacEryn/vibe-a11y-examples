@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu — Green Shop Café</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="logo">Green Shop Café</span>
+    <nav class="nav" aria-label="Main navigation">
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html" aria-current="page">Menu</a></li>
+          <li><a href="location.html">Directions</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Menu</h1>
+      <p class="sub">Our menu changes slightly with the seasons.</p>
+      <form class="search" onsubmit="event.preventDefault(); alert('Search is coming soon.');">
+        <div>
+          <label for="q">Search menu</label>
+          <input id="q" type="search" name="q">
+        </div>
+        <button type="submit" class="go">Search</button>
+      </form>
+    </div>
+
+    <section class="section">
+      <h2>Coffee</h2>
+      <ul class="cards">
+      <li class="card">
+        <img class="thumb" src="images/menu1.jpg" alt="Pour-over coffee in a white cup">
+        <div class="body">
+          <h3><a href="#">Pour-over coffee</a></h3>
+          <p class="price">$5.00</p>
+        </div>
+      </li>
+      <li class="card">
+        <img class="thumb" src="images/menu4.jpg" alt="Americano over ice">
+        <div class="body">
+          <h3><a href="#">Americano</a></h3>
+          <p class="price">$4.00</p>
+        </div>
+      </li>
+      <li class="card">
+        <img class="thumb" src="images/menu5.jpg" alt="Café latte topped with foam art">
+        <div class="body">
+          <h3><a href="#">Café latte</a></h3>
+          <p class="price">$4.50</p>
+        </div>
+      </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Drinks and desserts</h2>
+      <ul class="cards">
+      <li class="card">
+        <img class="thumb" src="images/menu2.jpg" alt="Fruit soda topped with a lemon slice">
+        <div class="body">
+          <h3><a href="#">Seasonal fruit soda</a></h3>
+          <p class="price">$6.50</p>
+        </div>
+      </li>
+      <li class="card">
+        <img class="thumb" src="images/menu3.jpg" alt="A slice of cheesecake">
+        <div class="body">
+          <h3><a href="#">Cheesecake</a></h3>
+          <p class="price">$6.00</p>
+        </div>
+      </li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>Allergen information</h2>
+      <ul class="allergy">
+        <li><span class="mark">Contains milk</span> · Café latte, Cheesecake</li>
+        <li><span class="mark">Contains nuts</span> · Cheesecake</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">Green Shop Café · 123 Maple St, Portland · (503) 555-0100</div>
+</footer>
+
+</body>
+</html>

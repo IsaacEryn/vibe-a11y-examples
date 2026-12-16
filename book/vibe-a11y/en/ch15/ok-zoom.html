@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Zoom restrictions removed. This single line is the right setting. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 15: Screen with zoom unlocked (good example) — Accessible Vibe Coding</title>
+<meta name="description" content="A mobile screen with zoom restrictions removed and larger text and touch targets.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../assets/theme.js"></script>
+<style>
+  /* Secondary info uses rem units so it follows the user's text size setting. */
+  .fine { font-size: .9rem; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <p class="topnav"><a href="../">Back to all demos</a></p>
+  <h1>Chapter 15 — Screen with zoom unlocked</h1>
+  <div class="notice ok">
+    <p><strong>This is the fixed example.</strong>
+       Zoom restrictions have been removed, text and touch targets are larger, and the fake button has been replaced with a real button.</p>
+  </div>
+</header>
+
+<main id="main">
+  <div class="try">
+    <h2>Try this</h2>
+    <ol>
+      <li>Open this page on your phone and spread two fingers to zoom in. It zooms on any device.</li>
+      <li>Read the text while zoomed in. You can read it without horizontal scrolling.</li>
+      <li>You can reach "View full terms" with the <kbd>Tab</kbd> key, and it is easy to tap with a finger.</li>
+    </ol>
+  </div>
+
+  <div class="stage">
+    <h2>Reservation details</h2>
+    <p class="fine">You can change your reservation up to 24 hours before your visit; changes after that may incur a fee.
+       Parking is available on level B2 of the building, and you can pick up a parking validation ticket at the front counter.
+       Pets are welcome on the patio only.</p>
+    <p><button type="button" class="subtle">View full terms</button></p>
+  </div>
+
+  <p>Three things were fixed: removing <code>maximum-scale</code> and
+     <code>user-scalable=no</code> from the viewport, raising the secondary info text to rem units,
+     and replacing the small span button with a real button that has a touch target of at least 44px.</p>
+
+  <nav class="pager" aria-label="Related demos">
+    <a href="no-zoom.html">Compare with the screen where zoom is blocked</a>
+  </nav>
+</main>
+
+<footer>
+  <p><cite>Accessible Vibe Coding</cite> companion demo ·
+     <a href="https://github.com/IsaacEryn/vibe-a11y-examples">View source</a></p>
+</footer>
+</body>
+</html>

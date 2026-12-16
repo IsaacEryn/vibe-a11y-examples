@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <rect width="480" height="300" fill="#F3E9DD"/>
+  <rect y="230" width="480" height="70" fill="#8D6E63"/>
+  <!-- kettle -->
+  <path d="M70 130 q0-40 50-40 h30 q50 0 50 40 v50 q0 20-20 20 h-90 q-20 0-20-20z" fill="#3E2723"/>
+  <path d="M200 120 q40-30 55-60 l12 8 q-15 40-60 75z" fill="#3E2723"/>
+  <path d="M70 130 q-35 0-35 35 q0 25 35 25" fill="none" stroke="#3E2723" stroke-width="10"/>
+  <rect x="115" y="78" width="40" height="12" rx="6" fill="#1B5E20"/>
+  <!-- stream -->
+  <path d="M262 62 q4 70 6 118" fill="none" stroke="#A1887F" stroke-width="4" stroke-dasharray="6 5"/>
+  <!-- dripper -->
+  <path d="M215 180 h110 l-30 50 h-50z" fill="#FFF8F0" stroke="#3E2723" stroke-width="4"/>
+  <rect x="205" y="172" width="130" height="12" rx="6" fill="#1B5E20"/>
+  <!-- carafe -->
+  <path d="M235 232 h60 v50 q0 8-8 8 h-44 q-8 0-8-8z" fill="#FFF8F0" stroke="#3E2723" stroke-width="4"/>
+  <rect x="240" y="262" width="50" height="22" fill="#6D4C41"/>
+  <!-- cup -->
+  <path d="M380 235 h60 v25 q0 25-30 25 q-30 0-30-25z" fill="#FFF8F0" stroke="#3E2723" stroke-width="4"/>
+  <path d="M440 242 q25 0 25 15 q0 15-25 15" fill="none" stroke="#3E2723" stroke-width="4"/>
+</svg>

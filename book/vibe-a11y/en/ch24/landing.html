@@ -24,13 +24,16 @@
   header { border-bottom:1px solid var(--line); padding:14px 0; }
   .brand { font-weight:700; font-size:16px; }
 
-  .hero { padding:28px 0 24px; border-bottom:1px solid var(--line); }
+  .hero { padding:28px 0 24px; border-bottom:1px solid var(--line); display:flex; gap:28px; align-items:center; flex-wrap:wrap; }
+  .hero > div { flex:1 1 320px; }
+  .photo { flex:0 1 340px; max-width:100%; height:auto; border-radius:12px; border:1px solid var(--line); }
+  .who { font-size:16px; color:var(--ink); }
   .hero h1 { font-size:29px; line-height:1.35; margin:0 0 10px; letter-spacing:-.5px; }
   .hero p { font-size:16px; color:var(--muted); margin:0 0 18px; }
-  .facts { display:flex; gap:10px; flex-wrap:wrap; margin:0 0 22px; padding:0; list-style:none; }
-  .facts li { font-size:15px; background:#F3E9DD; border-radius:999px; padding:5px 13px; }
+  .facts { margin:0; padding:0; list-style:none; }
+  .facts li { font-size:16px; margin:0 0 6px; }
   .cta { display:inline-block; background:var(--brand); color:#fff; text-decoration:none;
-         font-weight:700; font-size:16px; padding:13px 30px; border-radius:10px; }
+         font-weight:700; font-size:16px; padding:13px 30px; border-radius:10px; min-height:44px; }
 
   main section { padding:20px 0; border-bottom:1px solid var(--line); }
   main h2 { font-size:18px; margin:0 0 12px; }
@@ -44,19 +47,20 @@
   .tag.open { background:#DCEDC8; color:#1B5E20; }
   .tag.full { background:#FFCDD2; color:#B71C1C; }
 
-  .form { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px 16px; }
+  .form { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px 16px; }
   .form .full { grid-column:1 / -1; }
   label { display:block; font-size:15px; font-weight:600; margin:0 0 5px; }
-  input, select { width:100%; padding:11px 12px; font-size:16px; font-family:inherit;
-                  border:1px solid #a1a1aa; border-radius:7px; background:#fff; }
+  input, select, textarea { width:100%; padding:11px 12px; font-size:16px; font-family:inherit;
+                  border:1px solid #8a8a93; min-height:44px; border-radius:7px; background:#fff; }
   .hint { font-size:14px; color:var(--muted); margin:5px 0 0; }
   .submit { background:var(--brand); color:#fff; border:0; border-radius:9px; cursor:pointer;
-            font-size:15.5px; font-weight:700; font-family:inherit; padding:12px 28px; }
+            font-size:15.5px; font-weight:700; font-family:inherit; padding:12px 28px; min-height:44px; }
   footer { padding:18px 0 30px; font-size:14px; color:var(--muted); }
   footer a { color:var(--muted); }
 
   /* One rule from this walkthrough: design the focus indicator instead of removing it. */
   :focus-visible { outline:3px solid var(--brand); outline-offset:2px; }
+  @media (max-width:700px) { .form { grid-template-columns:1fr; } }
   .req { font-weight:400; color:#5d4037; font-size:.86em; }
 </style>
 </head>
@@ -70,16 +74,25 @@
 <main id="main">
   <div class="wrap">
     <section class="hero">
-      <h1>Pour-Over Coffee Class<br>for Complete Beginners</h1>
-      <p>Designed just for beginners. Beans and equipment are included, and you take home what you brew. The head barista teaches the class in the café's upstairs room.</p>
+      <div>
+        <h1>Pour-Over Coffee Class<br>for Complete Beginners</h1>
+        <p>Learn to brew a balanced cup at home with nothing more than a dripper and a kettle. Beans and equipment are included, and you take home what you brew.</p>
+        <p class="who"><strong>Instructor:</strong> Maya Brooks, head barista at Corner Café</p>
+        <!-- A real in-page link. Moves focus to the signup form. -->
+        <a class="cta" href="#apply">Sign up</a>
+      </div>
+      <img class="photo" src="images/class-photo.svg" width="480" height="300"
+           alt="A kettle pouring water in a thin stream over a paper dripper set on a glass carafe, with a cup waiting beside it">
+    </section>
+
+    <section aria-labelledby="h-details">
+      <h2 id="h-details">When, where, and how much</h2>
       <ul class="facts">
-        <li>Saturday, March 15</li>
-        <li>2 hours</li>
-        <li>8 spots max</li>
-        <li>$35 tuition</li>
+        <li><strong>When:</strong> Saturdays in March, 10:00 AM to 12:00 PM (2 hours)</li>
+        <li><strong>Where:</strong> Corner Café, upstairs room, 214 Maple Street</li>
+        <li><strong>Tuition:</strong> $45 per person, beans and equipment included</li>
+        <li><strong>Class size:</strong> 8 spots per session</li>
       </ul>
-      <!-- A real in-page link. Moves focus to the signup form. -->
-      <a class="cta" href="#apply">Sign up</a>
     </section>
 
     <section>
@@ -92,16 +105,16 @@
     </section>
 
     <section>
-      <h2>Available spots</h2>
+      <h2>Available sessions</h2>
       <table class="seats">
-        <caption>Available spots by session on March 15.</caption>
+        <caption>Spots left for each Saturday session, 10:00 AM to 12:00 PM.</caption>
         <thead>
-          <tr><th scope="col">Time</th><th scope="col">Spots left</th><th scope="col">Status</th></tr>
+          <tr><th scope="col">Date</th><th scope="col">Spots left</th><th scope="col">Status</th></tr>
         </thead>
         <tbody>
-          <tr><td>10:00 AM</td><td>5 spots</td><td><span class="tag open">Open</span></td></tr>
-          <tr><td>1:00 PM</td><td>1 spot</td><td><span class="tag open">Open</span></td></tr>
-          <tr><td>4:00 PM</td><td>0 spots</td><td><span class="tag full">Full</span></td></tr>
+          <tr><td>Saturday, March 15</td><td>5 spots</td><td><span class="tag open">Open</span></td></tr>
+          <tr><td>Saturday, March 22</td><td>0 spots</td><td><span class="tag full">Full</span></td></tr>
+          <tr><td>Saturday, March 29</td><td>2 spots</td><td><span class="tag open">Open</span></td></tr>
         </tbody>
       </table>
     </section>
@@ -114,21 +127,21 @@
           <input id="ap-name" type="text" autocomplete="name" required>
         </div>
         <div>
-          <label for="ap-tel">Phone <span class="req">(required)</span></label>
-          <input id="ap-tel" type="tel" autocomplete="tel" aria-describedby="ap-tel-hint" required>
-          <p class="hint" id="ap-tel-hint">Numbers only is fine</p>
+          <label for="ap-mail">Email address <span class="req">(required)</span></label>
+          <input id="ap-mail" type="email" autocomplete="email" aria-describedby="ap-mail-hint" required>
+          <p class="hint" id="ap-mail-hint">We will send a confirmation email. Example: name@example.com</p>
         </div>
         <div>
-          <label for="ap-time">Preferred time</label>
-          <select id="ap-time">
-            <option>10:00 AM (5 spots left)</option>
-            <option>1:00 PM (1 spot left)</option>
+          <label for="ap-date">Preferred date <span class="req">(required)</span></label>
+          <select id="ap-date" required>
+            <option>Saturday, March 15 (5 spots left)</option>
+            <option>Saturday, March 29 (2 spots left)</option>
           </select>
+          <p class="hint">March 22 is full.</p>
         </div>
-        <div>
-          <label for="ap-mail">Email <span class="req">(optional)</span></label>
-          <input id="ap-mail" type="email" autocomplete="email" aria-describedby="ap-mail-hint">
-          <p class="hint" id="ap-mail-hint">We will send a confirmation email</p>
+        <div class="full">
+          <label for="ap-note">Questions or notes <span class="req">(optional)</span></label>
+          <textarea id="ap-note" rows="3"></textarea>
         </div>
         <div class="full">
           <button type="button" class="submit">Confirm signup</button>

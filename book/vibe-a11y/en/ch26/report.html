@@ -43,8 +43,8 @@
 
   <div class="kpi">
     <div><p class="lab">Pages sampled</p><p class="num">7</p></div>
-    <div><p class="lab">Issues</p><p class="num">82</p><p class="lab">46 flagged by axe-core 4.13, 36 found by manual review</p></div>
-    <div><p class="lab">Root causes</p><p class="num">7</p></div>
+    <div><p class="lab">Issues</p><p class="num">108</p><p class="lab">46 flagged by axe-core 4.13, 62 found by manual review</p></div>
+    <div><p class="lab">Root causes</p><p class="num">14</p></div>
     <div><p class="lab">axe-core rule pass rate</p><p class="num">86.7%</p></div>
   </div>
 
@@ -58,30 +58,51 @@
           <td><span class="kind k-code">Code</span></td><td>Core task · class booking form, Menu</td>
           <td class="n">4</td><td><span class="sev s1">Blocker</span></td></tr>
       <tr><td class="n">2</td><td>Cards and buttons use divs and can't be activated by keyboard<br><span class="how">Found by manual review</span></td>
-          <td><span class="kind k-code">Code</span></td><td>Shared components · 9 pages</td>
+          <td><span class="kind k-code">Code</span></td><td>Shared components · 8 pages</td>
           <td class="n">16</td><td><span class="sev s1">Blocker</span></td></tr>
-      <tr><td class="n">3</td><td>Two color variables have insufficient contrast<br><span class="how">Flagged by axe-core</span></td>
+      <tr><td class="n">3</td><td>Focus indicator removed for every element<br><span class="how">Found by manual review</span></td>
           <td><span class="kind k-code">Code</span></td><td>Shared styles · 13 pages</td>
-          <td class="n">39</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">4</td><td>Zoom is blocked in viewport settings<br><span class="how">Flagged by axe-core</span></td>
+          <td class="n">7</td><td><span class="sev s1">Blocker</span></td></tr>
+      <tr><td class="n">4</td><td>Home page notice opens in a div overlay, not a dialog<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Home</td>
+          <td class="n">1</td><td><span class="sev s1">Blocker</span></td></tr>
+      <tr><td class="n">5</td><td>Class availability and menu allergens shown by color alone<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Class overview, Menu</td>
+          <td class="n">4</td><td><span class="sev s1">Blocker</span></td></tr>
+      <tr><td class="n">6</td><td>Menu links reach the keyboard in a different order than on screen<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Shared header · 13 pages</td>
+          <td class="n">7</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">7</td><td>No headings or landmarks on any page<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Page template · 13 pages</td>
+          <td class="n">7</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">8</td><td>Two color variables (--muted, --brand) have insufficient contrast<br><span class="how">Flagged by axe-core</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Shared styles · 13 pages</td>
+          <td class="n">35</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">9</td><td>NEW badge has insufficient contrast<br><span class="how">Flagged by axe-core</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Badge style · 2 pages</td>
+          <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">10</td><td>Zoom is blocked in viewport settings<br><span class="how">Flagged by axe-core</span></td>
           <td><span class="kind k-code">Code</span></td><td>Shared head · 13 pages</td>
           <td class="n">7</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">5</td><td>Filenames used as alt text on menu and class cards<br><span class="how">Found by manual review</span></td>
+      <tr><td class="n">11</td><td>Filenames used as alt text on menu and class cards<br><span class="how">Found by manual review</span></td>
           <td><span class="kind k-code">Code</span></td><td>Card component · 4 pages</td>
           <td class="n">10</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">6</td><td>Alt text on announcement and banner images<br><span class="how">Found by manual review</span></td>
+      <tr><td class="n">12</td><td>Alt text on announcement and banner images<br><span class="how">Found by manual review</span></td>
           <td><span class="kind k-cont">Content</span></td><td>5 announcements + 2 banners</td>
           <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">7</td><td>Pagination numbers built with spans<br><span class="how">Found by manual review</span></td>
+      <tr><td class="n">13</td><td>An announcement marks new items with low-contrast red text alone<br><span class="how">Flagged by axe-core</span></td>
+          <td><span class="kind k-cont">Content</span></td><td>Announcement (summer drinks)</td>
+          <td class="n">1</td><td><span class="sev s2">Moderate</span></td></tr>
+      <tr><td class="n">14</td><td>Pagination numbers built with spans<br><span class="how">Found by manual review</span></td>
           <td><span class="kind k-code">Code</span></td><td>Announcements list</td>
           <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
     </tbody>
   </table>
 
-  <p class="note"><strong>Code fixes don't stop content problems.</strong> Item 6 returns every time an admin
+  <p class="note"><strong>Code fixes don't stop content problems.</strong> Items 12 and 13 return every time an admin
      posts a new announcement. Some posts leave the raw filename in place, some leave the alt text empty on
-     an informative image, and some say only "Photo of summer drinks." The real fix is to make the alt text field
-     required on the upload screen.</p>
+     an informative image, some say only "Photo of summer drinks," and some mark new items with red text alone.
+     The real fix is on the upload screen: make the alt text field required, and don't offer text color as a way to mark meaning.</p>
 </div>
 </main>
 </body>

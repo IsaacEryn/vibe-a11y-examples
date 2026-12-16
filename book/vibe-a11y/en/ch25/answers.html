@@ -35,38 +35,40 @@
       <tr><th scope="col">Category</th><th scope="col">Root causes</th><th scope="col">Symptoms</th></tr>
     </thead>
     <tbody>
-      <tr><td>Caught by automated testing</td><td>4</td><td>47</td></tr>
-      <tr><td>Must be found by a person</td><td>8</td><td>Around 15</td></tr>
+      <tr><td>Flagged by the automated check (axe-core)</td><td>2</td><td>21</td></tr>
+      <tr><td>Must be found by a person</td><td>10</td><td>Around 40</td></tr>
     </tbody>
   </table>
 
-  <h2>Caught by automated testing</h2>
-  <p>Run a browser extension or an automated testing tool once and these will show up. The starter code has an automated check pass rate of
-     <strong>63.6%</strong>, with <strong>47 issues</strong> reported.</p>
+  <h2>Flagged by the automated check</h2>
+  <p>An automated check such as axe-core flags these two. Across the three pages,
+     axe-core 4.13 reports <strong>21 issues</strong> from <strong>2 rules</strong>, so 11 of the 13 applicable rules
+     (WCAG 2.2 Level A and AA) pass, which is <strong>84.6%</strong>.</p>
 
-  <h3>1. Fake buttons: <code>&lt;div onclick&gt;</code> (16 instances)</h3>
+  <h3>1. Low color contrast (18 instances)</h3>
+  <p>The cause comes down to <strong>two color variables</strong>. <code>--muted: #9a9a9a</code> has
+     a 2.81:1 ratio on a white background, and white text on <code>--brand: #7cb342</code> is 2.5:1.
+     Fix those two lines and all 18 issues improve together.</p>
+
+  <h3>2. Zoom blocked (3 instances)</h3>
+  <p>All three pages include <code>maximum-scale=1, user-scalable=no</code>.</p>
+
+  <h2>Must be found by a person</h2>
+  <p>This is the core of the walkthrough. The automated check used here doesn't count the issues below as failures.
+     Two of them, the fake buttons and the filenames used as alt text, have a lot of symptoms, but a machine can't tell them
+     from correct code. You need to find them yourself with your keyboard and the five-minute check from Chapter 17.</p>
+
+  <h3>3. Fake buttons: <code>&lt;div onclick&gt;</code> (16 instances)</h3>
   <p>There are two sources: the <strong>card component</strong> (copied across three pages) and
      the <strong>.cta, .go, .notice-close, and .mini styles</strong>. Change the cards to
      <code>&lt;a&gt;</code> and the rest to <code>&lt;button&gt;</code>, and all 16 disappear at once.</p>
   <p class="where">index.html cards: 3 · Menu cards: 5 · Directions card: 1 ·
      .cta: 2 · .go: 1 · .notice-close: 1 · .mini: 3</p>
 
-  <h3>2. Filenames as alt text (10 instances)</h3>
+  <h3>4. Filenames as alt text (10 instances)</h3>
   <p>Raw filenames like <code>alt="menu1.jpg"</code> are used directly. The directions map
      (<code>map.png</code>) has the same problem. Write alt text that describes what is in each menu photo,
      and explain how to get there for the map.</p>
-
-  <h3>3. Low color contrast (18 instances)</h3>
-  <p>The cause comes down to <strong>two color variables</strong>. <code>--muted: #9a9a9a</code> has
-     a 2.81:1 ratio on a white background, and white text on <code>--brand: #7cb342</code> is 2.5:1.
-     Fix those two lines and all 18 issues improve together.</p>
-
-  <h3>4. Zoom blocked (3 instances)</h3>
-  <p>All three pages include <code>maximum-scale=1, user-scalable=no</code>.</p>
-
-  <h2>Must be found by a person</h2>
-  <p>This is the core of the walkthrough. Automated tools report none of the issues below.
-     You need to find them yourself with your keyboard and the five-minute check from Chapter 17.</p>
 
   <h3>5. Focus indicator removed</h3>
   <p><code>*:focus { outline: none; }</code> is applied globally. Even when you press Tab,
@@ -93,8 +95,8 @@
      that is also a safety risk. Add text labels alongside the dots.</p>
 
   <h3>10. No headings anywhere</h3>
-  <p>There isn't a single <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> across all three pages.
-     Everything that looks like a heading is a <code>&lt;div class="title"&gt;</code>.
+  <p>Apart from one <code>&lt;h3&gt;</code> inside the notice overlay, there are no <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> headings on the three pages.
+     Everything else that looks like a heading is a <code>&lt;div class="title"&gt;</code>.
      Screen reader users get no outline of the page.</p>
 
   <h3>11. No landmarks</h3>

@@ -28,6 +28,7 @@
   .sev { font-size:11.5px; font-weight:700; padding:1px 7px; border-radius:999px; white-space:nowrap; }
   .s1 { background:#fee2e2; color:#991b1b; }
   .s2 { background:#fef3c7; color:#92400e; }
+  .how { font-size:11.5px; color:#52525b; }
   .kind { font-size:11.5px; padding:1px 7px; border-radius:999px; white-space:nowrap; }
   .k-code { background:#e0e7ff; color:#3730a3; }
   .k-cont { background:#fce7f3; color:#9d174d; }
@@ -38,13 +39,13 @@
 <main>
 <div class="shot">
   <h1>Green Shop Café: First accessibility audit</h1>
-  <p class="when">7 of 13 pages sampled · Automated check pass rate: 58.3%</p>
+  <p class="when">7 of 13 pages sampled: Home, Menu, Announcements list, Announcement (summer drinks), Class overview, Class booking, and Booking confirmation. Checked with axe-core 4.13. The pass rate is the share of applicable axe-core rules (WCAG 2.2 Level A and AA) with no failures, across the seven pages.</p>
 
   <div class="kpi">
     <div><p class="lab">Pages sampled</p><p class="num">7</p></div>
-    <div><p class="lab">Issues</p><p class="num">82</p></div>
+    <div><p class="lab">Issues</p><p class="num">82</p><p class="lab">46 flagged by axe-core 4.13, 36 found by manual review</p></div>
     <div><p class="lab">Root causes</p><p class="num">7</p></div>
-    <div><p class="lab">Automated check pass rate</p><p class="num">58.3%</p></div>
+    <div><p class="lab">axe-core rule pass rate</p><p class="num">86.7%</p></div>
   </div>
 
   <table>
@@ -53,25 +54,25 @@
       <tr><th>Order</th><th>Cause</th><th>Type</th><th>Fixed across</th><th class="n">Count</th><th>Severity</th></tr>
     </thead>
     <tbody>
-      <tr><td class="n">1</td><td>Class booking and menu search fields have no labels</td>
-          <td><span class="kind k-code">Code</span></td><td>Core task · booking form, Menu</td>
+      <tr><td class="n">1</td><td>Class booking and menu search fields have no labels<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Core task · class booking form, Menu</td>
           <td class="n">4</td><td><span class="sev s1">Blocker</span></td></tr>
-      <tr><td class="n">2</td><td>Cards and buttons use divs and can't be activated by keyboard</td>
-          <td><span class="kind k-code">Code</span></td><td>Shared components · 13 pages</td>
+      <tr><td class="n">2</td><td>Cards and buttons use divs and can't be activated by keyboard<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Shared components · 9 pages</td>
           <td class="n">16</td><td><span class="sev s1">Blocker</span></td></tr>
-      <tr><td class="n">3</td><td>Two color variables have insufficient contrast</td>
+      <tr><td class="n">3</td><td>Two color variables have insufficient contrast<br><span class="how">Flagged by axe-core</span></td>
           <td><span class="kind k-code">Code</span></td><td>Shared styles · 13 pages</td>
           <td class="n">39</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">4</td><td>Zoom is blocked in viewport settings</td>
+      <tr><td class="n">4</td><td>Zoom is blocked in viewport settings<br><span class="how">Flagged by axe-core</span></td>
           <td><span class="kind k-code">Code</span></td><td>Shared head · 13 pages</td>
           <td class="n">7</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">5</td><td>Filenames used as alt text on menu and class cards</td>
-          <td><span class="kind k-code">Code</span></td><td>Card component · 13 pages</td>
+      <tr><td class="n">5</td><td>Filenames used as alt text on menu and class cards<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-code">Code</span></td><td>Card component · 4 pages</td>
           <td class="n">10</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">6</td><td>Alt text on announcement and banner images</td>
+      <tr><td class="n">6</td><td>Alt text on announcement and banner images<br><span class="how">Found by manual review</span></td>
           <td><span class="kind k-cont">Content</span></td><td>5 announcements + 2 banners</td>
           <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">7</td><td>Pagination numbers built with spans</td>
+      <tr><td class="n">7</td><td>Pagination numbers built with spans<br><span class="how">Found by manual review</span></td>
           <td><span class="kind k-code">Code</span></td><td>Announcements list</td>
           <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
     </tbody>
@@ -79,7 +80,7 @@
 
   <p class="note"><strong>Code fixes don't stop content problems.</strong> Item 6 returns every time an admin
      posts a new announcement. Some posts leave the raw filename in place, some leave the alt text empty on
-     an informative image, and some say only "Summer drink photo." The real fix is to make the alt text field
+     an informative image, and some say only "Photo of summer drinks." The real fix is to make the alt text field
      required on the upload screen.</p>
 </div>
 </main>

@@ -35,38 +35,40 @@
       <tr><th scope="col">구분</th><th scope="col">원인</th><th scope="col">증상</th></tr>
     </thead>
     <tbody>
-      <tr><td>자동 검사로 잡히는 것</td><td>4개</td><td>47건</td></tr>
-      <tr><td>사람이 찾아야 하는 것</td><td>8개</td><td>15건 안팎</td></tr>
+      <tr><td>자동 검사(axe-core)로 잡히는 것</td><td>2개</td><td>21건</td></tr>
+      <tr><td>사람이 찾아야 하는 것</td><td>10개</td><td>26건을 셌고(가짜 버튼 16, 대체 텍스트 10), 나머지는 아래에 있습니다</td></tr>
     </tbody>
   </table>
 
   <h2>자동 검사로 잡히는 것</h2>
-  <p>브라우저 확장이나 검사 도구를 한 번 돌리면 나옵니다. 시작 코드의 준수율은
-     <strong>63.6%</strong>, 위반은 <strong>47건</strong>입니다.</p>
+  <p>브라우저 확장이나 검사 도구 같은 자동 검사가 이 둘을 잡아 줍니다. 세 페이지를 합쳐
+     axe-core 4.13은 <strong>21건</strong>을 <strong>2개</strong> 규칙에서 보고하고, 적용된 규칙 13개
+     (WCAG 2.2 A·AA) 가운데 11개가 통과하므로 비율은 <strong>84.6%</strong>입니다.</p>
 
-  <h3>1. 가짜 버튼 — <code>&lt;div onclick&gt;</code> (16건)</h3>
+  <h3>1. 명도 대비 미달 (18건)</h3>
+  <p>원인은 <strong>색 변수 두 개</strong>입니다. <code>--muted: #9a9a9a</code>는
+     흰 배경에서 2.81:1, <code>--brand: #7cb342</code> 위의 흰 글자는 2.5:1입니다.
+     변수 두 줄을 고치면 18건이 함께 낫습니다.</p>
+
+  <h3>2. 확대 차단 (3건)</h3>
+  <p>세 페이지 모두 <code>maximum-scale=1, user-scalable=no</code>가 붙어 있습니다.</p>
+
+  <h2>사람이 찾아야 하는 것</h2>
+  <p>여기부터가 이 실습의 핵심입니다. 이 실습에서 쓴 자동 검사는 아래를 위반으로 세지 않습니다.
+     가짜 버튼과 파일명 대체 텍스트는 증상이 많지만, 기계는 올바른 코드와 구별하지 못합니다.
+     17장의 5분 루틴과 키보드로 직접 찾아야 합니다.</p>
+
+  <h3>3. 가짜 버튼 — <code>&lt;div onclick&gt;</code> (16건)</h3>
   <p>원인은 두 곳입니다. <strong>카드 컴포넌트</strong>(세 페이지에 복제)와
      <strong>.cta·.go·.notice-close·.mini 스타일</strong>. 카드를
      <code>&lt;a&gt;</code>로, 나머지를 <code>&lt;button&gt;</code>으로 바꾸면 16건이 한 번에 사라집니다.</p>
   <p class="where">index.html 카드 3 · 메뉴 카드 5 · 오시는 길 카드 1 ·
      .cta 2 · .go 1 · .notice-close 1 · .mini 3</p>
 
-  <h3>2. 파일명 대체 텍스트 (10건)</h3>
+  <h3>4. 파일명 대체 텍스트 (10건)</h3>
   <p><code>alt="menu1.jpg"</code>처럼 파일명이 그대로 들어가 있습니다. 약도
      (<code>map.png</code>)도 마찬가지입니다. 메뉴 사진은 무엇이 담겼는지,
      약도는 어떻게 찾아오는지를 글로 적어야 합니다.</p>
-
-  <h3>3. 명도 대비 미달 (18건)</h3>
-  <p>원인은 <strong>색 변수 두 개</strong>입니다. <code>--muted: #9a9a9a</code>는
-     흰 배경에서 2.81:1, <code>--brand: #7cb342</code> 위의 흰 글자는 2.5:1입니다.
-     변수 두 줄을 고치면 18건이 함께 낫습니다.</p>
-
-  <h3>4. 확대 차단 (3건)</h3>
-  <p>세 페이지 모두 <code>maximum-scale=1, user-scalable=no</code>가 붙어 있습니다.</p>
-
-  <h2>사람이 찾아야 하는 것</h2>
-  <p>여기부터가 이 실습의 핵심입니다. 자동 도구는 아래를 한 건도 보고하지 않습니다.
-     17장의 5분 루틴과 키보드로 직접 찾아야 합니다.</p>
 
   <h3>5. 포커스 표시가 지워졌다</h3>
   <p><code>*:focus { outline: none; }</code>가 전역에 걸려 있습니다. Tab을 눌러도
@@ -93,8 +95,9 @@
      위험하기도 합니다. 글자를 함께 넣으세요.</p>
 
   <h3>10. 제목이 하나도 없다</h3>
-  <p>세 페이지에 <code>&lt;h1&gt;</code>~<code>&lt;h6&gt;</code>가 한 개도 없습니다.
-     제목처럼 보이는 것은 전부 <code>&lt;div class="title"&gt;</code>입니다.
+  <p>홈의 공지 오버레이 안에 있는 <code>&lt;h3&gt;</code> 하나를 빼면 세 페이지에
+     <code>&lt;h1&gt;</code>~<code>&lt;h6&gt;</code>가 없습니다.
+     제목처럼 보이는 것은 나머지 전부 <code>&lt;div class="title"&gt;</code>입니다.
      스크린리더 사용자는 페이지의 목차를 받지 못합니다.</p>
 
   <h3>11. 랜드마크가 없다</h3>

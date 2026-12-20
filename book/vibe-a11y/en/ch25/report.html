@@ -31,6 +31,9 @@
   .gone { color:#15803d; font-weight:700; }
   .grp { background:#fafafa; font-weight:700; }
   .note { font-size:12.5px; color:#52525b; margin:14px 0 0; }
+  /* 아래는 그림 밖의 안내입니다. 지면 캡처(.shot)에는 들어가지 않도록 .shot 아래로 밀어 둡니다. */
+  .shot { min-height:1100px; box-sizing:border-box; }
+  .scope { font-size:12.5px; color:#52525b; margin:0; padding:0 28px 34px; }
 </style>
 </head>
 <body>
@@ -77,6 +80,10 @@
 
   <p class="note">Twenty-one issues from two root causes were flagged by the tool. Ten more root causes, including 26 symptoms on the cards, buttons, and photos, had to be found by hand. One card component was copied across three pages, and two color variables caused eighteen low-contrast issues.</p>
 </div>
+<p class="scope">These figures count only the axe-core 4.13 rules for WCAG 2.2 Level A and AA. Running axe with its
+     default settings also applies best-practice rules (landmark-one-main, page-has-heading-one, region),
+     which add 12 more issues on the pages before repair. The denominator of the percentage also differs:
+     13 applicable rules before repair and 25 after, so 84.6% and 100% are not measured against the same set of rules.</p>
 </main>
 </body>
 </html>

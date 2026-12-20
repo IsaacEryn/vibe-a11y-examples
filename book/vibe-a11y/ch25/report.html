@@ -31,6 +31,9 @@
   .gone { color:#15803d; font-weight:700; }
   .grp { background:#fafafa; font-weight:700; }
   .note { font-size:12.5px; color:#52525b; margin:14px 0 0; }
+  /* 아래는 그림 밖의 안내입니다. 지면 캡처(.shot)에는 들어가지 않도록 .shot 아래로 밀어 둡니다. */
+  .shot { min-height:1100px; box-sizing:border-box; }
+  .scope { font-size:12.5px; color:#52525b; margin:0; padding:0 28px 34px; }
 </style>
 </head>
 <body>
@@ -79,6 +82,10 @@
      나머지 원인 열 개는 사람이 찾아야 했습니다. 카드 컴포넌트 하나가 세 페이지에 복제되어 있었고,
      색 변수 두 줄이 대비 미달 열여덟 건을 만들고 있었습니다.</p>
 </div>
+<p class="scope">이 수치는 axe-core 4.13의 WCAG 2.2 A·AA 규칙만 센 값입니다. axe를 기본 설정으로 돌리면
+     best-practice 규칙(landmark-one-main, page-has-heading-one, region)이 수리 전 페이지에서 12건 더 나옵니다.
+     비율의 분모도 전후가 다릅니다. 수리 전에는 적용된 규칙이 13개, 수리 후에는 25개라서
+     84.6%와 100%는 같은 분모로 견준 값이 아닙니다.</p>
 </main>
 </body>
 </html>

@@ -139,14 +139,13 @@ Goal: put this project on the internet so I can show people a link.
 Go in this order.
 1. Decide whether this project is a static site or needs a server, and tell me which files or code you based that on.
 2. Compare 2-3 hosting services I can start on for free. Compare: free tier limits, whether commercial use is allowed, whether I can connect my own domain, and how well it fits this project. Put it in a table and recommend one.
-3. Walk me through deployment on the one you recommended, step by step. For each step, first write one line on what the step does, then give the command to run or where to click.
-4. Write two checklists, one to run before deployment and one to run after it.
-   Before deployment, include these four items, without fail.
+3. Write a checklist to run before deployment. Include these four items, without fail.
    - Can I reach the main features using only the Tab key?
    - Does every image have alt text?
    - Does all content stay visible when I zoom the text to 200%?
    - Can every piece of information be understood without relying on color alone?
-   After deployment, include these: the site loads, the links work, the mobile layout holds up, and the browser shows the connection as secure (HTTPS, checked by clicking the icon in the address bar).
+4. Walk me through deployment on the one you recommended, step by step. For each step, first write one line on what the step does, then give the command to run or where to click.
+5. Write a separate checklist to run after deployment. Include: the site loads, the links work, the mobile layout holds up, and the browser shows the connection as secure (HTTPS, checked by clicking the icon in the address bar).
 
 Working rules
 - Give me one step at a time, and continue when I say &quot;next&quot;.
@@ -424,7 +423,7 @@ Step 2: Fix rules
 - On submit, move focus to the first field with an error, and never clear values the user has already entered.
 - Don&#x27;t mark required fields with color or an asterisk alone. Use the required attribute together with visible text.
 - Add the standard autocomplete values to name, email, phone, and address fields (for example name for a single name field, or given-name and family-name when split, plus email, tel, street-address, postal-code).
-- On sign-in forms, don&#x27;t block pasting or password managers. Remove any code that stops pasting, and set autocomplete=&quot;current-password&quot; on the password field.
+- Don&#x27;t block pasting or password managers on password fields. Remove any code that stops pasting, and set autocomplete=&quot;current-password&quot; (new-password where people create a new one).
 - If there is a CAPTCHA that asks users to read distorted text, propose an alternative authentication method.
 - If there is a time limit, check whether it has a warning and a way to extend it.
 

@@ -17,7 +17,7 @@ For each one, tell me where they get stuck and, if they do, what causes it.
 ## Chapter 1 — Five fixes that improve accessibility and usability together
 
 ```text
-Review my service against WCAG 2.2 Level AA. Pick the five fixes, in priority order, that would improve both accessibility and usability. For each one, give the estimated effort and what gets better.
+Review my site against WCAG 2.2 Level AA. Pick the five fixes, in priority order, that would improve both accessibility and usability. For each one, give the estimated effort and what gets better.
 ```
 
 ## Chapter 2 — Review against the four principles
@@ -29,12 +29,12 @@ Review this screen against the four WCAG principles: perceivable, operable, unde
 ## Chapter 4 — Write one page of requirements
 
 ```text
-Role: a partner who helps me work out the plan for a web service.
+Role: a partner who helps me work out the plan for a website or web app.
 
 What I want to build: [describe the idea in one or two sentences]
 
 Write a requirements document with these six sections.
-1. One-sentence definition: what this service is
+1. One-sentence definition: what I'm building
 2. Main users and context: who opens it, in what situation, on what device
 3. Core tasks (1-2): what users must be able to complete
 4. Screen list: only the minimum the core tasks need
@@ -149,33 +149,70 @@ When you finish, show the heading structure as an indented outline and list the 
 ```text
 ## Accessibility rules (apply to all UI work)
 
-Every feature in this project must work for keyboard-only users and screen reader users. Follow the rules below without exception.
+Every feature in this project must work for everyone. Don't shut out people who use only a keyboard, listen with a screen reader, zoom in, or have trouble telling colors apart.
 
-### Structure
-- Clickable elements: use <button> for actions and <a href> for navigation. Never use div or span with onclick. Never imitate a button with role and tabindex.
-- Use headings <h1> to <h6> in order. Never skip a heading level for styling.
-- Build the page structure with <header>, <nav>, <main>, and <footer> landmarks.
+- Target conformance level: WCAG 2.2 Level AA. Do not aim for AAA, but where a rule below is stricter than AA, follow the rule below. Before going ahead with any decision that could fall short of Level AA, flag it.
+- When you report an accessibility finding, cite the WCAG 2.2 success criterion number.
 
-### Images and color
-- Give every <img> an alt attribute. If an image carries information, describe it. If it's decorative, use alt="" (empty). Never put a file name in alt.
+### Structure and names
+- Use <button> for actions and <a href> for navigation. Never use div or span with onclick. Never imitate a button with role and tabindex.
+- Don't add ARIA where an HTML element already does the job. When you use an ARIA state, keep it in sync with what's on screen.
+- Use headings <h1> to <h6> in order (change text size in CSS, not by skipping a level), and build the page structure with <header>, <nav>, <main>, and <footer> landmarks.
+- Set lang on every document to the page's language (e.g., lang="en"), and give each page its own title in the format "Page name – Site name".
+- Give every <img> an alt attribute. If an image carries information, describe it. If it's decorative, use alt="". Never put a file name in alt.
+- Give icon-only buttons and links a name that says what they do (aria-label).
+
+### Color and text
 - Keep the contrast ratio between text and its background at 4.5:1 or higher (3:1 for large text).
 - Never show a state with color alone. Pair color with an icon or text.
+- Size text in rem, with body text at 1rem (16px) or larger.
 
 ### Forms and interaction
 - Connect a <label> to every input field. Never use a placeholder in place of a label.
-- Show error messages as text and connect each one to its field.
-- When a modal opens, move focus into it. When it closes, return focus to the element that opened it. Esc must close it.
-- Never remove the focus indicator (outline). Restyling it is fine; removing it is not.
+- Write each error message to say what went wrong, why, and what to do about it. Place it as text directly below the field and connect it to the field.
+- Build modals with the dialog element and showModal(). Focus moves into the modal when it opens, returns to where it was when it closes, and Esc closes it.
+- Never remove the focus indicator (outline). Restyle it with :focus-visible.
+- Never use a positive tabindex. To change the order, change the order in the code.
+- Never signal a screen update only visually. Put status messages in a role="status" area that is already on the page.
 
-### Mobile, motion, and document
+### Mobile and motion
 - Never block zoom in the viewport (no user-scalable=no, no maximum-scale).
-- Never use a positive tabindex. Size text in rem, with body text at 1rem (16px) or larger.
+- Make every touch target (except links inside a sentence) at least 44×44px, with at least 8px between adjacent targets.
+- Never build interactions that work only by gesture. Always provide a tap alternative.
 - Include prefers-reduced-motion handling in every animation.
-- Set lang on <html> to the page's language (e.g., lang="en") and give every page a <title> that describes it.
-- Never signal a screen update only visually. Announce status messages with role="status" as well.
 
 ### How to work
-- After writing UI code, check it against these rules yourself. This includes edits to existing code. Fix any issue you find, and show what you checked in your response.
+- Don't fix accessibility by adding a widget or overlay. Fix the code.
+- After writing or editing UI code, check it against these rules yourself. Fix any issue you find, and show what you checked in your response. If a rule is hard to follow, explain why instead of working around it.
+```
+
+## Chapter 8 — Optional accessibility additions
+
+```text
+## Accessibility rules: optional additions
+(Paste only the groups that apply, below the basic rules.)
+
+### If you have a color palette, a dark mode, or images with text
+- Use colors only from the palette below. [body, background, accent, error, and success color values]
+- When you add or change a color, check the contrast in both light and dark modes and report the result.
+- Don't put text in images. If unavoidable, use the same text as the alt.
+
+### If you use sound or video, or anything moves on its own
+- Don't play audio automatically. Play it when the user presses play.
+- Include a caption track with every video.
+- Put a text transcript on the same page as any audio content.
+- When adding media, if the caption or transcript file is missing, don't write the code yet. First list the files you need and ask me for them.
+- Add a pause button to anything that moves on its own, such as banners, carousels, and video. Never build elements that flash more than three times per second.
+
+### If your app changes views (SPA) or reacts to shaking or tilting
+- Every time the view changes, give the new view's h1 tabindex="-1", move focus to it, and update the document title.
+- Let people turn off actions triggered by shaking or tilting.
+
+### If you're fixing or running something already built
+- When you edit an existing file, also fix any accessibility issues you find in that file, and report what you fixed.
+- When you add a banner, a notice, or an image, check the alt text, focus order, and color contrast too, and if there's a problem, tell me before you write the code.
+- When asked to run an accessibility check, use the list in a11y-targets.md as the target.
+- When you judge a screen, don't stop at whether it meets the success criteria. Also check whether a user can finish the task from start to finish, and report it.
 ```
 
 ## Chapter 9 — List fake button candidates
@@ -580,7 +617,7 @@ Finally, if there's a rule that would keep these problems from coming back, sugg
 ```text
 I want to build [e.g., a signup page for a one-day pour-over class at a neighborhood café]. Don't write any code yet. Summarize the plan on one page of requirements that covers:
 
-1. The list of screens this service needs (if one page is enough, say so)
+1. The list of screens the site needs (if one page is enough, say so)
 2. The one key journey every user must be able to complete
 3. The content for each screen, down to headings, paragraphs, tables, and form fields
 4. Every input we need from users, and the format of each

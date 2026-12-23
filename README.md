@@ -27,7 +27,7 @@ See [English](#english) below.
 |---|---|
 | `book/vibe-a11y/` | 데모 허브 — 장별 체험 페이지 목록 |
 | `book/vibe-a11y/ch07/`, `ch08/` … | 장별 데모 (집필 진행에 따라 추가) |
-| `book/vibe-a11y/rules/` | 복사해서 쓰는 접근성 규칙 세트 |
+| `book/vibe-a11y/rules/` | 복사해서 쓰는 접근성 규칙(기본 규칙 8-1, 선택 추가 8-2) |
 | `book/vibe-a11y/prompts/` | 본문의 "복사해서 쓰는 프롬프트" 모음 |
 | `book/vibe-a11y/en/` | 영어판 데모. 한국어판과 같은 장 번호·같은 파일 이름 |
 
@@ -65,7 +65,7 @@ Accessibility (WCAG 2.2)*.
 ### A note on the "bad" examples
 
 The "bad" pages in this repository are **broken on purpose** so you can experience accessibility
-problems first-hand. Each one says so at the top. Don't copy them into a real service.
+problems first-hand. Each one says so at the top. Don't copy them into your own app or site.
 The "good" pages and the demo hub are checked with automated tests (axe) and with the keyboard.
 If you find a problem, please open a GitHub issue and I'll look into it and fix it.
 
@@ -75,7 +75,7 @@ If you find a problem, please open a GitHub issue and I'll look into it and fix 
 |---|---|
 | `book/vibe-a11y/en/` | Demo hub, with a list of demos by chapter |
 | `book/vibe-a11y/en/ch05/`, `ch07/` … | Demos for each chapter (same chapter numbers and file names as the Korean edition) |
-| `book/vibe-a11y/en/rules/` | The accessibility starter rule set to copy |
+| `book/vibe-a11y/en/rules/` | The accessibility rules to copy: the basic set (Rules 8-1) and the optional additions (Rules 8-2) |
 | `book/vibe-a11y/en/prompts/` | Every copy-and-paste prompt in the book |
 
 ### Author

@@ -3,8 +3,8 @@
 
 :root {
   --ink: #2b2b2b;
-  --muted: #5f5f5f;        /* 흰 배경에서 6.5:1 */
-  --brand: #3d6b1f;        /* 흰 글자를 얹어 6.4:1 */
+  --muted: #5f5f5f;        /* 흰 배경에서 6.39:1 */
+  --brand: #3d6b1f;        /* 흰 글자를 얹어 6.32:1 */
   --line: #e6e6e6;
   --paper: #ffffff;
 }

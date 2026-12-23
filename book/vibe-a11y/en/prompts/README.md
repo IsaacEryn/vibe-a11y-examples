@@ -197,11 +197,12 @@ Every feature in this project must work for everyone. Don't shut out people who 
 - When you add or change a color, check the contrast in both light and dark modes and report the result.
 - Don't put text in images. If unavoidable, use the same text as the alt.
 
-### If you use sound or video
+### If you use sound or video, or anything moves on its own
 - Don't play audio automatically. Play it when the user presses play.
 - Include a caption track with every video.
 - Put a text transcript on the same page as any audio content.
 - When adding media, if the caption or transcript file is missing, don't write the code yet. First list the files you need and ask me for them.
+- Add a pause button to anything that moves on its own, such as banners, carousels, and video. Never build elements that flash more than three times per second.
 
 ### If your app changes views (SPA) or reacts to shaking or tilting
 - Every time the view changes, give the new view's h1 tabindex="-1", move focus to it, and update the document title.

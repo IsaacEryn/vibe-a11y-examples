@@ -103,7 +103,7 @@ LANGS = {
                 '<a href="#rules-optional">선택 추가(규칙 8-2)</a>에서 해당하는 묶음만 골라 기본 규칙 아래에 붙이세요.'),
         r_intro=('  <p>AI 코딩 도구가 매번 읽는 규칙 파일(CLAUDE.md, AGENTS.md, Cursor Rules 등)에\n'
                  '     붙여 넣으세요. 한 번 넣어두면 AI가 화면을 만들 때마다 읽습니다.\n'
-                 '     각 규칙을 왜 그렇게 정했는지는 책 8장에서 다룹니다.</p>'),
+                 '     기본 규칙의 각 묶음이 어느 장의 내용인지는 책 8장에 있습니다.</p>'),
         r_blocks=(
             dict(slug='rules', copy='규칙 8-1 기본 규칙 복사', note='모든 UI 작업에 적용하는 규칙입니다.'),
             dict(slug='rules-optional', copy='규칙 8-2 선택 추가 복사',
@@ -132,7 +132,7 @@ LANGS = {
                 'from the <a href="#rules-optional">optional additions (Rules 8-2)</a> and paste them under the basic rules.'),
         r_intro=('  <p>Paste these rules into the file your AI coding tool reads every time (CLAUDE.md, AGENTS.md, Cursor Rules, and so on).\n'
                  '     Once they are in place, the AI reads them every time it builds a screen.\n'
-                 '     Chapter 8 of the book explains why each rule is written the way it is.</p>'),
+                 '     Chapter 8 of the book shows which chapters cover each group of the basic rules.</p>'),
         r_blocks=(
             dict(slug='rules', copy='Copy Rules 8-1, basic set', note='These rules apply to all UI work.'),
             dict(slug='rules-optional', copy='Copy Rules 8-2, optional additions',

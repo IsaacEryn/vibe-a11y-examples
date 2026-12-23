@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>14장 제대로 만든 모달 (좋은 예) — 접근성까지 챙기는 바이브 코딩</title>
-<meta name="description" content="네이티브 dialog로 만든 모달입니다. 포커스 이동과 순환, ESC 닫기, 포커스 복귀가 기본으로 따라옵니다.">
+<meta name="description" content="네이티브 dialog로 만든 모달입니다. 포커스 이동, 배경 비활성화, ESC 닫기, 포커스 복귀가 기본으로 따라옵니다.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/site.css">
 <script src="../assets/theme.js"></script>
 <style>
   /* 네이티브 dialog를 사용합니다.
-     포커스 이동, 순환, ESC 닫기, 배경 비활성화가 기본으로 딸려 옵니다. */
+     포커스 이동, 배경 비활성화, ESC 닫기가 기본으로 딸려 옵니다. */
   dialog {
     border: 1px solid var(--line);
     border-radius: 12px;
@@ -43,7 +43,7 @@
     <ol>
       <li><kbd>Tab</kbd>으로 <strong>신청 취소</strong>까지 가서 <kbd>Enter</kbd>로 여세요.
           포커스가 모달 안으로 들어갑니다.</li>
-      <li><kbd>Tab</kbd>을 계속 눌러보세요. 모달 밖으로 나가지 않고 순환합니다.</li>
+      <li><kbd>Tab</kbd>을 계속 눌러보세요. 뒤쪽 페이지로 나가지 않습니다. 주소창 같은 브라우저 화면에 갔다 오는 것은 괜찮습니다.</li>
       <li><kbd>Esc</kbd>를 누르면 닫힙니다. 따로 코드를 쓰지 않았는데도요.</li>
       <li>닫힌 뒤 <kbd>Tab</kbd>을 눌러보세요. 포커스가 열었던 버튼으로 돌아와 있습니다.</li>
     </ol>
@@ -60,7 +60,7 @@
   </dialog>
 
   <p>자바스크립트는 두 줄뿐입니다. <code>showModal()</code>과 <code>close()</code>.
-     포커스 이동, 포커스 순환, <kbd>Esc</kbd> 닫기, 배경 비활성화, 포커스 복귀를
+     포커스 이동, <kbd>Esc</kbd> 닫기, 배경 비활성화, 포커스 복귀를
      브라우저가 대신해줍니다. 앞 페이지의 div 모달에서 손으로 구현해야 했던 것들입니다.</p>
 
   <nav class="pager" aria-label="관련 데모">

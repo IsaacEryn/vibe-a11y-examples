@@ -80,7 +80,7 @@
      Pressing Tab lands on Directions first. Fix the markup order itself.</p>
 
   <h3>7. The modal isn't a real modal</h3>
-  <p>What "Open notice" on the Home page opens is just a <code>&lt;div&gt;</code> overlay.
+  <p>What "Open notice" on the Home page opens is just a <code>&lt;div&gt;</code> modal.
      Focus doesn't move into it when it opens, Esc doesn't close it, focus doesn't return when it closes,
      and Tab still reaches the background behind it. Replace it with <code>&lt;dialog&gt;</code> from Chapter 14.</p>
 
@@ -95,7 +95,7 @@
      that is also a safety risk. Add text labels alongside the dots.</p>
 
   <h3>10. No headings anywhere</h3>
-  <p>Apart from one <code>&lt;h3&gt;</code> inside the notice overlay, there are no <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> headings on the three pages.
+  <p>Apart from one <code>&lt;h3&gt;</code> inside the notice modal, there are no <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> headings on the three pages.
      Everything else that looks like a heading is a <code>&lt;div class="title"&gt;</code>.
      Screen reader users get no outline of the page.</p>
 

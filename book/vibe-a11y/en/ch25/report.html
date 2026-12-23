@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 25: Diagnosis results and recheck after repairs</title>
-<meta name="description" content="Compares the diagnosis results on the Chapter 25 starter code with the recheck results after repairs, grouped by root cause.">
+<title>Chapter 25: Diagnosis results and recheck after the fixes</title>
+<meta name="description" content="Compares the diagnosis results on the Chapter 25 starter code with the recheck results after the fixes, grouped by root cause.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
-  /* This page is the source for the book's figure (diagnosis results compared with the recheck after repairs). */
+  /* This page is the source for the book's figure (diagnosis results compared with the recheck after the fixes). */
   body { font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; background:#fff; color:#18181b;
          margin:0; line-height:1.6; }
   .shot { padding:30px 28px 34px; }
@@ -40,16 +40,16 @@
 <main>
 <div class="shot">
   <h1>Green Shop Café: Accessibility check</h1>
-  <p class="when">All three pages checked with axe-core 4.13 before and after repairs. The percentage is the share of applicable axe-core rules (WCAG 2.2 Level A and AA) with no failures, across the three pages.</p>
+  <p class="when">All three pages checked with axe-core 4.13 before and after the fixes. The percentage is the share of applicable axe-core rules (WCAG 2.2 Level A and AA) with no failures, across the three pages.</p>
 
   <div class="score">
     <div class="box before">
-      <p class="lab">Before repairs</p>
+      <p class="lab">Before fixes</p>
       <p class="num">84.6%</p>
       <p class="sub">21 issues · 2 rules</p>
     </div>
     <div class="box after">
-      <p class="lab">After repairs</p>
+      <p class="lab">After fixes</p>
       <p class="num">100%</p>
       <p class="sub">0 issues</p>
     </div>
@@ -69,7 +69,7 @@
       <tr><td>Filenames used as alt text</td><td>5 menu photos, directions map</td><td class="n">10</td><td class="n gone">0</td></tr>
       <tr><td>Focus indicator removed</td><td>outline:none → :focus-visible</td><td class="n">Global</td><td class="n gone">Fixed</td></tr>
       <tr><td>Menu order mismatch</td><td>Removed CSS order, aligned markup</td><td class="n">3 pages</td><td class="n gone">Fixed</td></tr>
-      <tr><td>div overlay modal</td><td>&lt;dialog&gt; + showModal()</td><td class="n">1</td><td class="n gone">Fixed</td></tr>
+      <tr><td>div modal</td><td>&lt;dialog&gt; + showModal()</td><td class="n">1</td><td class="n gone">Fixed</td></tr>
       <tr><td>Search field missing a label</td><td>Connected with label for</td><td class="n">1</td><td class="n gone">Fixed</td></tr>
       <tr><td>Allergens shown by color only</td><td>Added text labels</td><td class="n">1</td><td class="n gone">Fixed</td></tr>
       <tr><td>No heading structure</td><td>Added h1 to h3</td><td class="n">3 pages</td><td class="n gone">Fixed</td></tr>
@@ -82,8 +82,8 @@
 </div>
 <p class="scope">These figures count only the axe-core 4.13 rules for WCAG 2.2 Level A and AA. Running axe with its
      default settings also applies best-practice rules (landmark-one-main, page-has-heading-one, region),
-     which add 12 more issues on the pages before repair. The denominator of the percentage also differs:
-     13 applicable rules before repair and 25 after, so 84.6% and 100% are not measured against the same set of rules.</p>
+     which add 12 more issues on the pages before the fixes. The denominator of the percentage also differs:
+     13 applicable rules before the fixes and 25 after, so 84.6% and 100% are not measured against the same set of rules.</p>
 </main>
 </body>
 </html>

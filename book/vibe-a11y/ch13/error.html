@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>13장 오류 메시지 비교 — 접근성까지 챙기는 바이브 코딩</title>
-<meta name="description" content="어디가 왜 잘못됐고 어떻게 고치는지를 필드 곁에서 말하는 오류 표시를 비교합니다.">
+<meta name="description" content="어디가 왜 잘못됐고 어떻게 고치는지를 필드 가까이에서 말하는 오류 표시를 비교합니다.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
@@ -27,7 +27,7 @@
   /* 나쁜 예: 폼 맨 위에 뭉뚱그린 한 줄 */
   .top-err { background:#fee2e2; color:#7f1d1d; border-radius:8px; padding:10px 12px;
              font-size:13.5px; margin:0 0 16px; }
-  /* 좋은 예: 필드 곁에서 어디가·왜·어떻게 */
+  /* 좋은 예: 필드 가까이에서 어디가·왜·어떻게 */
   .field-err { display:flex; gap:6px; align-items:flex-start; font-size:12.5px;
                color:#b91c1c; margin:6px 0 0; line-height:1.55; }
   .field-err b { flex:none; }
@@ -103,8 +103,8 @@
         </div>
         <button type="button" class="send">신청하기</button>
       </div>
-      <p class="caption">요약이 몇 곳인지 알려주고 각 칸으로 데려간다<br>
-        칸 곁의 문장이 무엇을 어떻게 고칠지 말한다</p>
+      <p class="caption">요약이 몇 곳인지 알려주고 각 필드로 데려간다<br>
+        필드 가까이에서 무엇을 어떻게 고칠지 말한다</p>
     </div>
   </div>
 

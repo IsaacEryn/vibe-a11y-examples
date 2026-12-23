@@ -39,7 +39,7 @@
 <main>
 <div class="shot">
   <h1>Green Shop Café: First accessibility audit</h1>
-  <p class="when">7 of 13 pages sampled: Home, Menu, Announcements list, Announcement (summer drinks), Class overview, Class booking, and Booking confirmation. Checked with axe-core 4.13. The pass rate is the share of applicable axe-core rules (WCAG 2.2 Level A and AA) with no failures, across the seven pages.</p>
+  <p class="when">7 of 13 pages sampled: Home, Menu, News updates list, News update (summer drinks), Class overview, Class booking, and Booking confirmation. Checked with axe-core 4.13. The pass rate is the share of applicable axe-core rules (WCAG 2.2 Level A and AA) with no failures, across the seven pages.</p>
 
   <div class="kpi">
     <div><p class="lab">Pages sampled</p><p class="num">7</p></div>
@@ -63,7 +63,7 @@
       <tr><td class="n">3</td><td>Focus indicator removed for every element<br><span class="how">Found by manual review</span></td>
           <td><span class="kind k-code">Code</span></td><td>Shared styles · 13 pages</td>
           <td class="n">7</td><td><span class="sev s1">Blocker</span></td></tr>
-      <tr><td class="n">4</td><td>Home page notice opens in a div overlay, not a dialog<br><span class="how">Found by manual review</span></td>
+      <tr><td class="n">4</td><td>Home page notice opens in a div modal, not a dialog<br><span class="how">Found by manual review</span></td>
           <td><span class="kind k-code">Code</span></td><td>Home</td>
           <td class="n">1</td><td><span class="sev s1">Blocker</span></td></tr>
       <tr><td class="n">5</td><td>Class availability and menu allergens shown by color alone<br><span class="how">Found by manual review</span></td>
@@ -87,20 +87,20 @@
       <tr><td class="n">11</td><td>Filenames used as alt text on menu and class cards<br><span class="how">Found by manual review</span></td>
           <td><span class="kind k-code">Code</span></td><td>Card component · 4 pages</td>
           <td class="n">10</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">12</td><td>Alt text on announcement and banner images<br><span class="how">Found by manual review</span></td>
-          <td><span class="kind k-cont">Content</span></td><td>5 announcements + 2 banners</td>
+      <tr><td class="n">12</td><td>Alt text on news update and banner images<br><span class="how">Found by manual review</span></td>
+          <td><span class="kind k-cont">Content</span></td><td>5 news updates + 2 banners</td>
           <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
-      <tr><td class="n">13</td><td>An announcement marks new items with low-contrast red text alone<br><span class="how">Flagged by axe-core</span></td>
-          <td><span class="kind k-cont">Content</span></td><td>Announcement (summer drinks)</td>
+      <tr><td class="n">13</td><td>A news update marks new items with low-contrast red text alone<br><span class="how">Flagged by axe-core</span></td>
+          <td><span class="kind k-cont">Content</span></td><td>News update (summer drinks)</td>
           <td class="n">1</td><td><span class="sev s2">Moderate</span></td></tr>
       <tr><td class="n">14</td><td>Pagination numbers built with spans<br><span class="how">Found by manual review</span></td>
-          <td><span class="kind k-code">Code</span></td><td>Announcements list</td>
+          <td><span class="kind k-code">Code</span></td><td>News updates list</td>
           <td class="n">3</td><td><span class="sev s2">Moderate</span></td></tr>
     </tbody>
   </table>
 
   <p class="note"><strong>Code fixes don't stop content problems.</strong> Items 12 and 13 return every time an admin
-     posts a new announcement. Some posts leave the raw filename in place, some leave the alt text empty on
+     posts a news update. Some posts leave the raw filename in place, some leave the alt text empty on
      an informative image, some say only "Photo of summer drinks," and some mark new items with red text alone.
      The real fix is on the upload screen: make the alt text field required, and don't offer text color as a way to mark meaning.</p>
 </div>

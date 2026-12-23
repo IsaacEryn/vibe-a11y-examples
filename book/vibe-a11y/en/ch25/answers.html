@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chapter 25 walkthrough notes: All planted problems</title>
-<meta name="description" content="Every accessibility problem planted in the Chapter 25 Shift-Left walkthrough starter code, grouped by root cause. Check your answers after finishing the repairs.">
+<meta name="description" content="Every accessibility problem planted in the Chapter 25 Shift-Left walkthrough starter code, grouped by root cause. Check your answers after finishing the fixes.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="../../assets/site.css">
@@ -18,7 +18,7 @@
   <h1>Chapter 25 walkthrough notes: All planted problems</h1>
   <div class="notice">
     <p><strong>Try finding them yourself first.</strong> This page is the answer key.
-       We recommend opening it to check your answers only after you finish your diagnosis and repairs.</p>
+       We recommend opening it to check your answers only after you finish your diagnosis and fixes.</p>
   </div>
 </header>
 
@@ -27,7 +27,7 @@
   <h2>At a glance</h2>
   <p>The starter code has <strong>12 planted root causes</strong>, spreading across three pages
      as <strong>around 60 symptoms</strong>. Don't let the number of symptoms scare you.
-     Repair one card component and three pages get better at once.</p>
+     Fix one card component and three pages get better at once.</p>
 
   <table>
     <caption>Number of planted root causes and the symptoms they produce</caption>
@@ -80,7 +80,7 @@
      Pressing Tab lands on Directions first. Fix the markup order itself.</p>
 
   <h3>7. The modal isn't a real modal</h3>
-  <p>What "Open notice" on the Home page opens is just a <code>&lt;div&gt;</code> overlay.
+  <p>What "Open notice" on the Home page opens is just a <code>&lt;div&gt;</code> modal.
      Focus doesn't move into it when it opens, Esc doesn't close it, focus doesn't return when it closes,
      and Tab still reaches the background behind it. Replace it with <code>&lt;dialog&gt;</code> from Chapter 14.</p>
 
@@ -95,7 +95,7 @@
      that is also a safety risk. Add text labels alongside the dots.</p>
 
   <h3>10. No headings anywhere</h3>
-  <p>Apart from one <code>&lt;h3&gt;</code> inside the notice overlay, there are no <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> headings on the three pages.
+  <p>Apart from one <code>&lt;h3&gt;</code> inside the notice modal, there are no <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code> headings on the three pages.
      Everything else that looks like a heading is a <code>&lt;div class="title"&gt;</code>.
      Screen reader users get no outline of the page.</p>
 
@@ -116,8 +116,8 @@
     <li>Page structure is clear from the heading list</li>
     <li>The new reservation inquiry form built under the rules file has no issues reported on its first automated check</li>
   </ul>
-  <p>That last item is the main takeaway from this walkthrough. Compare the time spent repairing existing code with the time spent on code
-     born under the rules.</p>
+  <p>That last item is the main takeaway from this walkthrough. Compare the time spent fixing existing code with the time spent on code
+     written under the rules.</p>
 
   <nav class="pager" aria-label="Related pages">
     <a href="./">Back to Chapter 25 walkthrough</a>

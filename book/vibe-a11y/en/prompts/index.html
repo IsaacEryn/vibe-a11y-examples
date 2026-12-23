@@ -55,12 +55,12 @@
       <li><a href="#chapter-22-from-test-to-fix-with-mcp">Chapter 22 — From test to fix with MCP</a></li>
       <li><a href="#chapter-23-feed-manual-test-results-back-to-the-ai">Chapter 23 — Feed manual test results back to the AI</a></li>
       <li><a href="#chapter-24-shape-the-plan">Chapter 24 — Shape the plan</a></li>
-      <li><a href="#chapter-24-generate-the-landing-page">Chapter 24 — Generate the landing page</a></li>
       <li><a href="#chapter-24-design-the-color-palette">Chapter 24 — Design the color palette</a></li>
+      <li><a href="#chapter-24-generate-the-landing-page">Chapter 24 — Generate the landing page</a></li>
       <li><a href="#chapter-24-hand-the-check-results-over-to-be-fixed">Chapter 24 — Hand the check results over to be fixed</a></li>
       <li><a href="#chapter-24-pre-launch-check">Chapter 24 — Pre-launch check</a></li>
       <li><a href="#chapter-25-diagnosis">Chapter 25 — Diagnosis</a></li>
-      <li><a href="#chapter-25-repair-one-step-at-a-time">Chapter 25 — Repair one step at a time</a></li>
+      <li><a href="#chapter-25-fix-one-step-at-a-time">Chapter 25 — Fix one step at a time</a></li>
       <li><a href="#chapter-25-build-the-new-feature-under-the-rules">Chapter 25 — Build the new feature under the rules</a></li>
       <li><a href="#chapter-26-pick-the-sample">Chapter 26 — Pick the sample</a></li>
       <li><a href="#chapter-26-group-sample-results-by-root-cause">Chapter 26 — Group sample results by root cause</a></li>
@@ -90,9 +90,7 @@ For each one, tell me where they get stuck and, if they do, what causes it.</pre
     <h3>Chapter 1 — Five fixes that improve accessibility and usability together</h3>
     <button type="button" class="subtle" data-copy="chapter-1-five-fixes-that-improve-accessibility-and-usability-together-text">Copy prompt</button>
   </div>
-  <pre id="chapter-1-five-fixes-that-improve-accessibility-and-usability-together-text">Review my service against WCAG 2.2 Level AA. Pick the five fixes, in priority
-order, that would improve both accessibility and usability. For each one, give
-the estimated effort and what gets better.</pre>
+  <pre id="chapter-1-five-fixes-that-improve-accessibility-and-usability-together-text">Review my service against WCAG 2.2 Level AA. Pick the five fixes, in priority order, that would improve both accessibility and usability. For each one, give the estimated effort and what gets better.</pre>
 </section>
 
 <section class="snippet" id="chapter-2-review-against-the-four-principles">
@@ -100,10 +98,7 @@ the estimated effort and what gets better.</pre>
     <h3>Chapter 2 — Review against the four principles</h3>
     <button type="button" class="subtle" data-copy="chapter-2-review-against-the-four-principles-text">Copy prompt</button>
   </div>
-  <pre id="chapter-2-review-against-the-four-principles-text">Review this screen against the four WCAG principles: perceivable, operable,
-understandable, and robust. For each one, answer &quot;met&quot;, &quot;not met&quot;, or
-&quot;needs human review&quot;. Quote the code behind each answer, and for anything
-&quot;not met&quot;, explain what to fix.</pre>
+  <pre id="chapter-2-review-against-the-four-principles-text">Review this screen against the four WCAG principles: perceivable, operable, understandable, and robust. For each one, answer &quot;met&quot;, &quot;not met&quot;, or &quot;needs human review&quot;. Quote the code behind each answer, and for anything &quot;not met&quot;, explain what to fix.</pre>
 </section>
 
 <section class="snippet" id="chapter-4-write-one-page-of-requirements">
@@ -121,19 +116,14 @@ Write a requirements document with these six sections.
 3. Core tasks (1-2): what users must be able to complete
 4. Screen list: only the minimum the core tasks need
 5. What we won&#x27;t build this time: features to postpone
-6. Definition of done: what has to work for a first version to count as
-   finished, written as statements I can verify
+6. Definition of done: what has to work for a first version to count as finished, written as statements I can verify
 
 Rules
-- Don&#x27;t fill in answers I haven&#x27;t given by guessing. Mark them [TBD] and
-  leave a question about what I need to decide.
-- Don&#x27;t grow the screen list; propose shrinking it. If a screen could be
-  cut, tell me which one and why.
-- Include keyboard-only users and screen reader users in the user
-  definition. Show how that assumption is reflected in each section.
+- Don&#x27;t fill in answers I haven&#x27;t given by guessing. Mark them [TBD] and leave a question about what I need to decide.
+- Don&#x27;t grow the screen list; propose shrinking it. If a screen could be cut, tell me which one and why.
+- Include keyboard-only users and screen reader users in the user definition. Show how that assumption is reflected in each section.
 
-Output: a document with the six sections as subheadings. At the end, add a
-list of &quot;Decisions still open&quot;.</pre>
+Output: a document with the six sections as subheadings. At the end, add a list of &quot;Decisions still open&quot;.</pre>
 </section>
 
 <section class="snippet" id="chapter-4-have-the-ai-deploy-it">
@@ -147,30 +137,20 @@ I&#x27;ve almost never used a command line.
 Goal: put this project on the internet so I can show people a link.
 
 Go in this order.
-1. Decide whether this project is a static site or needs a server, and tell
-   me which files or code you based that on.
-2. Compare 2-3 hosting services I can start on for free.
-   Compare: free tier limits, whether commercial use is allowed, whether I
-   can connect my own domain, and how well it fits this project. Put it in a
-   table and recommend one.
-3. Walk me through deployment on the one you recommended, step by step.
-   For each step, first write one line on what the step does, then give the
-   command to run or where to click.
-4. Write a checklist to run after deployment.
-   Include: the site loads, the links work, the mobile layout, and that the
-   browser shows the connection as secure (HTTPS). Then end with these four
-   items, without fail.
+1. Decide whether this project is a static site or needs a server, and tell me which files or code you based that on.
+2. Compare 2-3 hosting services I can start on for free. Compare: free tier limits, whether commercial use is allowed, whether I can connect my own domain, and how well it fits this project. Put it in a table and recommend one.
+3. Write a checklist to run before deployment. Include these four items, without fail.
    - Can I reach the main features using only the Tab key?
    - Does every image have alt text?
    - Does all content stay visible when I zoom the text to 200%?
    - Can every piece of information be understood without relying on color alone?
+4. Walk me through deployment on the one you recommended, step by step. For each step, first write one line on what the step does, then give the command to run or where to click.
+5. Write a separate checklist to run after deployment. Include: the site loads, the links work, the mobile layout holds up, and the browser shows the connection as secure (HTTPS, checked by clicking the icon in the address bar).
 
 Working rules
 - Give me one step at a time, and continue when I say &quot;next&quot;.
-- Warn me before anything hard to undo (buying a domain, switching to a paid
-  plan, changing a repository&#x27;s visibility).
-- When I paste an error message, explain the cause in one line and give the
-  steps to fix it. If it&#x27;s a guess, say it&#x27;s a guess.</pre>
+- Warn me before anything hard to undo (buying a domain, switching to a paid plan, changing a repository&#x27;s visibility).
+- When I paste an error message, explain the cause in one line and give the steps to fix it. If it&#x27;s a guess, say it&#x27;s a guess.</pre>
 </section>
 
 <section class="snippet" id="chapter-5-project-kickoff-prompt">
@@ -178,12 +158,10 @@ Working rules
     <h3>Chapter 5 — Project kickoff prompt</h3>
     <button type="button" class="subtle" data-copy="chapter-5-project-kickoff-prompt-text">Copy prompt</button>
   </div>
-  <pre id="chapter-5-project-kickoff-prompt-text">From now on, apply the standards below as the default for all UI work in this
-project. They apply to every request I make after this one.
+  <pre id="chapter-5-project-kickoff-prompt-text">From now on, apply the standards below as the default for all UI work in this project. They apply to every request I make after this one.
 
 Goals
-- Build a web app that everyone can use for every feature, including
-  keyboard-only users and screen reader users.
+- Make every feature of this web app usable by everyone, including keyboard-only users and screen reader users.
 - Target standard: WCAG 2.2 Level AA.
 - Also required by my client: [standard name, or delete this line]
 
@@ -196,14 +174,11 @@ Always follow these rules
 - Keep the focus indicator visible. Restyling it is fine; removing it is not.
 
 How to work
-- Every time you create or edit UI code, list below the code how you followed
-  these rules.
-- If one of my requests conflicts with these standards, don&#x27;t implement it as
-  asked. Tell me where the conflict is and suggest an alternative first.
+- Every time you create or edit UI code, list below the code how you followed these rules.
+- If one of my requests conflicts with these standards, don&#x27;t implement it as asked. Tell me where the conflict is and suggest an alternative first.
 - If a rule is hard to follow, explain why instead of quietly working around it.
 
-If you understand these standards, summarize the key points to confirm, and
-keep applying them to all later work.</pre>
+If you understand these standards, summarize the key points to confirm, and keep applying them to all later work.</pre>
 </section>
 
 <section class="snippet" id="chapter-5-screen-by-screen-request">
@@ -218,23 +193,20 @@ Purpose of this screen
 - Information that must appear: [key information]
 
 User conditions
-- A keyboard-only user must be able to complete [key journey] from start to
-  finish.
+- A keyboard-only user must be able to complete [key journey] from start to finish.
 - A screen reader user must be able to understand [key information] in order.
 - [1-2 conditions that matter most for this screen]
 
 Rules while building
 - Set up the heading structure (h1-h3) first, then place the content inside it.
 - Use &lt;button&gt; or &lt;a&gt; for clickable elements. Don&#x27;t attach click handlers to a &lt;div&gt;.
-- If you need a decision I haven&#x27;t made (wording, colors, detailed layout),
-  ask me instead of deciding on your own.
+- If you need a decision I haven&#x27;t made (wording, colors, detailed layout), ask me instead of deciding on your own.
 
 Report when done
 1. A list of the accessibility measures you applied
 2. The focus order when I press Tab
 3. An indented outline of the heading structure, starting from h1
-4. A self-check against the user conditions above. If you aren&#x27;t sure about
-   an item, mark it &quot;Needs human review.&quot;</pre>
+4. A self-check against the user conditions above. If you aren&#x27;t sure about an item, mark it &quot;Needs human review.&quot;</pre>
 </section>
 
 <section class="snippet" id="chapter-7-a-page-request-that-specifies-the-structure">
@@ -245,22 +217,16 @@ Report when done
   <pre id="chapter-7-a-page-request-that-specifies-the-structure-text">Build an About page for a neighborhood cafe.
 
 Structure
-- Heading hierarchy: h1 for the cafe name; h2 for Today&#x27;s Menu, Directions,
-  and Contact.
-- Landmarks: header (logo), nav (3 menu links), main (page content),
-  footer (contact details).
-- Make the menu items a list, not a table. Build the price comparison as a
-  real table with th elements, scope attributes, and a caption.
-- &quot;Send message&quot; is an action, so use a button. Going to the map page is
-  navigation, so use an a element with href.
+- Heading hierarchy: h1 for the cafe name; h2 for Today&#x27;s Menu, Directions, and Contact.
+- Landmarks: header (logo), nav (3 menu links), main (page content), footer (contact details).
+- Make the menu items a list, not a table. Build the price comparison as a real table with th elements, scope attributes, and a caption.
+- &quot;Send message&quot; is an action, so use a button. Going to the map page is navigation, so use an a element with href.
 - Put the contact form in the page as an inline form, not in a modal.
 
 Document
-- Set lang=&quot;en&quot; and give the page a title in the format
-  &quot;About – Corner Cafe&quot;.
+- Set lang=&quot;en&quot; and give the page a title in the format &quot;About – Corner Cafe&quot;.
 
-When you finish, show the heading structure as an indented outline and
-list the Tab order.</pre>
+When you finish, show the heading structure as an indented outline and list the Tab order.</pre>
 </section>
 
 <section class="snippet" id="chapter-8-accessibility-starter-rule-set">
@@ -270,48 +236,33 @@ list the Tab order.</pre>
   </div>
   <pre id="chapter-8-accessibility-starter-rule-set-text">## Accessibility rules (apply to all UI work)
 
-Every feature in this project must work for keyboard-only users and screen
-reader users. Follow the rules below without exception.
+Every feature in this project must work for keyboard-only users and screen reader users. Follow the rules below without exception.
 
 ### Structure
-- Clickable elements: use &lt;button&gt; for actions and &lt;a href&gt; for navigation.
-  Never use div or span with onclick. Never imitate a button with role and
-  tabindex.
+- Clickable elements: use &lt;button&gt; for actions and &lt;a href&gt; for navigation. Never use div or span with onclick. Never imitate a button with role and tabindex.
 - Use headings &lt;h1&gt; to &lt;h6&gt; in order. Never skip a heading level for styling.
-- Build the page structure with &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, and &lt;footer&gt;
-  landmarks.
+- Build the page structure with &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, and &lt;footer&gt; landmarks.
 
 ### Images and color
-- Give every &lt;img&gt; an alt attribute. If an image carries information,
-  describe it. If it&#x27;s decorative, use alt=&quot;&quot; (empty). Never put a file name
-  in alt.
-- Keep the contrast ratio between text and its background at 4.5:1 or higher
-  (3:1 for large text).
+- Give every &lt;img&gt; an alt attribute. If an image carries information, describe it. If it&#x27;s decorative, use alt=&quot;&quot; (empty). Never put a file name in alt.
+- Keep the contrast ratio between text and its background at 4.5:1 or higher (3:1 for large text).
 - Never show a state with color alone. Pair color with an icon or text.
 
 ### Forms and interaction
-- Connect a &lt;label&gt; to every input field. Never use a placeholder in place
-  of a label.
+- Connect a &lt;label&gt; to every input field. Never use a placeholder in place of a label.
 - Show error messages as text and connect each one to its field.
-- When a modal opens, move focus into it. When it closes, return focus to
-  the element that opened it. Esc must close it.
-- Never remove the focus indicator (outline). Restyling it is fine;
-  removing it is not.
+- When a modal opens, move focus into it. When it closes, return focus to the element that opened it. Esc must close it.
+- Never remove the focus indicator (outline). Restyling it is fine; removing it is not.
 
 ### Mobile, motion, and document
 - Never block zoom in the viewport (no user-scalable=no, no maximum-scale).
-- Never use a positive tabindex. Size text in rem, with body text at
-  1rem (16px) or larger.
+- Never use a positive tabindex. Size text in rem, with body text at 1rem (16px) or larger.
 - Include prefers-reduced-motion handling in every animation.
-- Set lang on &lt;html&gt; to the page&#x27;s language (e.g., lang=&quot;en&quot;) and give every
-  page a &lt;title&gt; that describes it.
-- Never signal a screen update only visually. Announce status messages
-  with role=&quot;status&quot; as well.
+- Set lang on &lt;html&gt; to the page&#x27;s language (e.g., lang=&quot;en&quot;) and give every page a &lt;title&gt; that describes it.
+- Never signal a screen update only visually. Announce status messages with role=&quot;status&quot; as well.
 
 ### How to work
-- After writing UI code, check it against these rules yourself. This includes
-  edits to existing code. Fix any issue you find, and show what you checked
-  in your response.</pre>
+- After writing UI code, check it against these rules yourself. This includes edits to existing code. Fix any issue you find, and show what you checked in your response.</pre>
 </section>
 
 <section class="snippet" id="chapter-9-list-fake-button-candidates">
@@ -319,7 +270,7 @@ reader users. Follow the rules below without exception.
     <h3>Chapter 9 — List fake button candidates</h3>
     <button type="button" class="subtle" data-copy="chapter-9-list-fake-button-candidates-text">Copy prompt</button>
   </div>
-  <pre id="chapter-9-list-fake-button-candidates-text">List every element that has a click handler but is neither a button nor an a element, as file paths and line numbers only. Don&#x27;t change anything yet.</pre>
+  <pre id="chapter-9-list-fake-button-candidates-text">List every element that has a click handler but isn&#x27;t a &lt;button&gt; or an &lt;a&gt;. Give only the file paths and line numbers. Don&#x27;t change anything yet.</pre>
 </section>
 
 <section class="snippet" id="chapter-9-fix-fake-buttons-in-one-pass">
@@ -328,26 +279,20 @@ reader users. Follow the rules below without exception.
     <button type="button" class="subtle" data-copy="chapter-9-fix-fake-buttons-in-one-pass-text">Copy prompt</button>
   </div>
   <pre id="chapter-9-fix-fake-buttons-in-one-pass-text">Role: you&#x27;re refactoring this project to semantic HTML.
-Keep the behavior and the design exactly as they are. The only goal is to
-replace elements with the correct ones.
+Keep the behavior and the design exactly as they are. The only goal is to replace elements with the correct ones.
 
 Step 1: Investigate
 Find every div and span that has a click event and put them in a table.
 | File:line | Current element | What it does | Replacement | Reason |
-- Classify anything that performs an action as button type=&quot;button&quot; and
-  anything that navigates to another page as a href.
+- Classify anything that performs an action as button type=&quot;button&quot; and anything that navigates to another page as a href.
 - Mark unclear cases &quot;needs review&quot; and give the reason.
 
 Step 2: Fix (only after I approve)
 - Fix the approved list one file at a time, and show the changes for each file.
-- For a card or any other UI where a large area is clickable, make the
-  heading inside it a link and extend only the click area to the whole card
-  with CSS.
+- For a card or any other UI where a large area is clickable, make the heading inside it a link and extend only the click area to the whole card with CSS.
 - Don&#x27;t imitate a button with role=&quot;button&quot;, tabindex, or onkeydown.
-- Keep the existing classes and styles. If needed, reset only the browser&#x27;s
-  default button styles (border, background, font).
-- Tell me in advance about any place where changing the element could change
-  the behavior.
+- Keep the existing classes and styles. If needed, reset only the browser&#x27;s default button styles (border, background, font).
+- Tell me in advance about any place where changing the element could change the behavior.
 
 Constraints
 - Don&#x27;t touch divs that aren&#x27;t clickable.
@@ -365,14 +310,11 @@ List every clickable element in this table:
 | File:line | Element used | Reachable by Tab | Enter works | Space works | Role announced by a screen reader | Accessible name |
 
 Rules for your judgment
-- Base your judgment on the code. Mark anything you can only know by running
-  it as &quot;inferred from the code.&quot;
+- Base your judgment on the code. Mark anything you can only know by running it as &quot;inferred from the code.&quot;
 - For any element that fails even one check, give the cause and a fix.
 - Flag names that are empty or meaningless, such as &quot;button&quot; or &quot;click.&quot;
 
-Finally, check for problems this change may have introduced: duplicate focus
-targets, nested interactive elements such as a button inside a link, and any
-place where existing event delegation broke.</pre>
+Finally, check for problems this change may have introduced: duplicate focus targets, nested interactive elements such as a button inside a link, and any place where existing event delegation broke.</pre>
 </section>
 
 <section class="snippet" id="chapter-10-audit-every-link-and-button-name">
@@ -381,10 +323,7 @@ place where existing event delegation broke.</pre>
     <button type="button" class="subtle" data-copy="chapter-10-audit-every-link-and-button-name-text">Copy prompt</button>
   </div>
   <pre id="chapter-10-audit-every-link-and-button-name-text">Pull the accessible name of every link and button in the project into a table.
-Flag groups of duplicate names and generic values like &quot;here&quot;, &quot;more&quot;,
-&quot;read more&quot;, and &quot;click&quot;, and suggest a fix for each. When you keep the
-visible text unchanged and only add to the name, the visible text must be
-included in the new accessible name.</pre>
+Flag groups of duplicate names and generic values like &quot;here&quot;, &quot;more&quot;, &quot;read more&quot;, and &quot;click&quot;, and suggest a fix for each. When you keep the visible text unchanged and only add to the name, the visible text must be included in the new accessible name.</pre>
 </section>
 
 <section class="snippet" id="chapter-10-audit-all-image-alt-text">
@@ -393,31 +332,24 @@ included in the new accessible name.</pre>
     <button type="button" class="subtle" data-copy="chapter-10-audit-all-image-alt-text-text">Copy prompt</button>
   </div>
   <pre id="chapter-10-audit-all-image-alt-text-text">Audit all alt text in this project.
-Scope: every img, inline svg, icon font, and any element that conveys
-information through a background image.
+Scope: every img, inline svg, icon font, and any element that conveys information through a background image.
 
 Step 1: Classification table
 | File:line | Image | Category | Current alt | Suggested alt | Reasoning |
 
 Classification criteria
-- Informative: if it disappears, information disappears. Put the information
-  that would be lost into the alt.
-- Functional: it&#x27;s inside a link or button. Write what happens when it&#x27;s
-  pressed, not what it looks like.
-- Decorative: nothing is lost if it disappears. Set alt=&quot;&quot; explicitly.
-  Never omit the attribute.
+- Informative: if it disappears, information disappears. Put the information that would be lost into the alt.
+- Functional: it&#x27;s inside a link or button. Write what happens when it&#x27;s pressed, not what it looks like.
+- Decorative: nothing is lost if it disappears. Set alt=&quot;&quot; explicitly. Never omit the attribute.
 
 Values to ban
 - File names, and meaningless values like &quot;image&quot;, &quot;photo&quot;, and &quot;icon&quot;
 - Values that repeat the visible text right next to the image word for word
 
 Additional rules
-- If an image contains text, include that text in the alt, and mark in a
-  separate column whether it could be replaced with real text.
-- Set aria-hidden=&quot;true&quot; on decorative svgs, and give functional svgs an
-  accessible name.
-- If you don&#x27;t know the page context, don&#x27;t make something up. Mark it
-  &quot;needs human review.&quot;
+- If an image contains text, include that text in the alt, and mark in a separate column whether it could be replaced with real text.
+- Set aria-hidden=&quot;true&quot; on decorative svgs, and give functional svgs an accessible name.
+- If you don&#x27;t know the page context, don&#x27;t make something up. Mark it &quot;needs human review.&quot;
 
 Step 2: Apply
 Show me the table first, and apply only the items I approve.
@@ -432,25 +364,18 @@ After applying, list the &quot;needs human review&quot; items separately.</pre>
   <pre id="chapter-11-fix-color-contrast-across-the-project-text">Check and fix the color contrast in this project.
 
 Step 1: Diagnose
-Extract every text and background color combination from the CSS and put
-them in a table.
+Extract every text and background color combination from the CSS and put them in a table.
 | Where used | Foreground | Background | Contrast ratio | Threshold applied | At or above threshold |
-Thresholds: 4.5:1 for body text; 3:1 for large text (18pt and up, or 14pt
-and up if bold) and for the boundaries of UI elements.
+Thresholds: 4.5:1 for body text; 3:1 for large text (18pt and up, or 14pt and up if bold), and 3:1 for borders, icons, and graphics needed to recognize a control or its state.
 
 Step 2: Propose fixes
-For each combination below its threshold, propose an alternative using these
-rules.
-- Keep the hue and adjust only the lightness, so the brand color family
-  stays. Include the contrast ratio after the adjustment.
-- For text over a gradient or an image background, judge by the worst spot,
-  and if needed suggest a translucent backing layer behind the text.
-- If there are color variables or design tokens, give priority to fixes made
-  at the variable level, not in individual declarations.
+For each combination below its threshold, propose an alternative using these rules.
+- Keep the hue and adjust only the lightness, so the brand color family stays. Include the contrast ratio after the adjustment.
+- For text over a gradient or an image background, judge by the worst spot, and if needed suggest a translucent backing layer behind the text.
+- If there are color variables or design tokens, give priority to fixes made at the variable level, not in individual declarations.
 
 Step 3: Check for reliance on color alone
-Find UI that tells states apart by color alone: status dots, chart legends,
-error indicators, required-field markers, and so on.
+Find UI that tells states apart by color alone: status dots, chart legends, error indicators, required-field markers, and so on.
 For each one, suggest whether to add an icon, text, or a pattern.
 
 Before applying anything, tell me which screens this change affects.
@@ -465,29 +390,21 @@ If there&#x27;s a dark mode, check both modes.</pre>
   <pre id="chapter-12-check-and-fix-keyboard-accessibility-across-the-project-text">Check this project&#x27;s keyboard accessibility and fix what you find.
 
 What to check
-1. CSS that removes the focus indicator
-   (outline: none, outline: 0, outline: transparent,
-    outline-width: 0, or a box-shadow used to erase the focus ring)
+1. CSS that removes the focus indicator (outline: none, outline: 0, outline: transparent, outline-width: 0, or a box-shadow used to erase the focus ring)
 2. Positive tabindex values
-3. Places where CSS (order, row-reverse, position) makes the visual order
-   differ from the DOM order
-4. Controls that can&#x27;t be reached with Tab
+3. Places where CSS (order, row-reverse, position) makes the visual order differ from the DOM order
+4. Controls that can&#x27;t be reached from the keyboard. In radio groups, tabs, and menus, Tab goes into the group once and the arrow keys move inside it. That&#x27;s normal, so don&#x27;t report it.
 5. Widgets that focus can enter but not leave
 
 Report what you find in a table first.
 | Item | File:line | Current state | Problem | Proposed fix |
 
 Rules for fixing (after I approve)
-- Don&#x27;t remove the focus indicator. Replace it with one based on
-  :focus-visible. Use at least 3:1 contrast against the background, a
-  thickness of at least 2px, and a small gap with outline-offset.
-- Fix positive tabindex values by adjusting the DOM order. If that needs a
-  structural change, tell me first.
-- Keep focus cycling inside modals, but check that Esc gets you out.
-  If there&#x27;s a way out, it isn&#x27;t a trap.
+- Don&#x27;t remove the focus indicator. Replace it with one based on :focus-visible. Use at least 3:1 contrast against the background, a thickness of at least 2px, and a small gap with outline-offset.
+- Fix positive tabindex values by adjusting the DOM order. If that needs a structural change, tell me first.
+- While a modal is open, Tab must not reach the page behind it. Check that Esc gets you out. If there&#x27;s a way out, it isn&#x27;t a trap.
 
-After fixing, list the changes file by file, and for each screen tell me
-whether the Tab order matches the visual order.</pre>
+After fixing, list the changes file by file, and for each screen tell me whether the Tab order matches the visual order.</pre>
 </section>
 
 <section class="snippet" id="chapter-13-audit-and-fix-form-accessibility">
@@ -498,31 +415,22 @@ whether the Tab order matches the visual order.</pre>
   <pre id="chapter-13-audit-and-fix-form-accessibility-text">Audit every form in this project and fix what you find.
 
 Step 1: Field-by-field audit table
-| Form | Field | Label linked (for/id) | Name comes from (label / placeholder only) |
-| Required indicator | Autocomplete | Error message placement and link |
+| Form | Field | Label linked (for/id) | Name comes from (label / placeholder only) | Required indicator | Autocomplete | Error message placement and link |
 
 Step 2: Fix rules
-- For any field that has only a placeholder, add a visible label and
-  keep the placeholder as a format example only.
-- Show error messages as text next to the field and link them with
-  aria-describedby. Each message must say what is wrong, why, and how to fix it.
-- On submit, move focus to the first field with an error, and never clear
-  values the user has already entered.
-- Don&#x27;t mark required fields with color or an asterisk alone. Use the
-  required attribute together with visible text.
-- Add the standard autocomplete values to name, email, phone, and address
-  fields (for example given-name, family-name, email, tel, street-address,
-  postal-code).
-- If there is a CAPTCHA that asks users to read distorted text, propose an
-  alternative authentication method.
+- For any field that has only a placeholder, add a visible label and keep the placeholder as a format example only.
+- Show error messages as text next to the field and link them with aria-describedby. Each message must say what is wrong, why, and how to fix it.
+- On submit, move focus to the first field with an error, and never clear values the user has already entered.
+- Don&#x27;t mark required fields with color or an asterisk alone. Use the required attribute together with visible text.
+- Add the standard autocomplete values to name, email, phone, and address fields (for example name for a single name field, or given-name and family-name when split, plus email, tel, street-address, postal-code).
+- Don&#x27;t block pasting or password managers on password fields. Remove any code that stops pasting, and set autocomplete=&quot;current-password&quot; (new-password where people create a new one).
+- If there is a CAPTCHA that asks users to read distorted text, propose an alternative authentication method.
 - If there is a time limit, check whether it has a warning and a way to extend it.
 
 Constraints
-- Keep the submission logic and validation rules working exactly as they do now.
-  If something has to change, explain why first and wait for my approval.
+- Keep the submission logic and validation rules working exactly as they do now. If something has to change, explain why first and wait for my approval.
 
-Show the code before and after for each field. At the end, walk through,
-step by step, how to complete each form with the keyboard alone.</pre>
+Show the code before and after for each field. At the end, walk through, step by step, how to complete each form with the keyboard alone.</pre>
 </section>
 
 <section class="snippet" id="chapter-14-announce-screen-changes">
@@ -530,9 +438,9 @@ step by step, how to complete each form with the keyboard alone.</pre>
     <h3>Chapter 14 — Announce screen changes</h3>
     <button type="button" class="subtle" data-copy="chapter-14-announce-screen-changes-text">Copy prompt</button>
   </div>
-  <pre id="chapter-14-announce-screen-changes-text">Find every toast, snackbar, search result count, and form submission result,
-and wrap each one in role=&quot;status&quot;. Then, every time the router changes the
-view, move focus to the new view&#x27;s h1 and update document.title.
+  <pre id="chapter-14-announce-screen-changes-text">Find every toast, snackbar, search result count, and form submission result. Put one empty role=&quot;status&quot; region on the page from the start, and write only a short sentence into it, such as &quot;Saved&quot; or &quot;12 results found&quot;. Don&#x27;t wrap result lists or buttons in it.
+For form errors, don&#x27;t use that region. Link each error message to its field with aria-describedby and move focus to the first field with an error.
+Then, every time the router changes the view, move focus to the new view&#x27;s h1 (give it tabindex=&quot;-1&quot; so it can take focus) and update document.title.
 Don&#x27;t add this to marketing banners or per-second counters.</pre>
 </section>
 
@@ -541,33 +449,26 @@ Don&#x27;t add this to marketing banners or per-second counters.</pre>
     <h3>Chapter 14 — Audit and replace modals</h3>
     <button type="button" class="subtle" data-copy="chapter-14-audit-and-replace-modals-text">Copy prompt</button>
   </div>
-  <pre id="chapter-14-audit-and-replace-modals-text">Audit every modal, popup, and overlay in this project and fix what you find.
+  <pre id="chapter-14-audit-and-replace-modals-text">Audit every modal, popup, and other window that covers the page in this project, and fix what you find.
 
 Step 1: Inventory and assessment
 | Location | Purpose | Current implementation | Can be replaced with dialog | Reason |
 
 Step 2: Checklist for each modal
 - Does focus move into the modal when it opens?
-- Do Tab and Shift+Tab cycle inside the modal?
+- Do Tab and Shift+Tab stay off the page behind the modal? (With a native dialog, moving to browser controls such as the address bar is normal. Add your own focus cycling only to custom-built modals.)
 - Does Esc close it?
 - Does focus return to the element that opened it when the modal closes?
 - Is the modal linked to its title with aria-labelledby?
-- If it&#x27;s built with dialog and showModal(), does it avoid adding role,
-  aria-modal, and inert by hand? The browser provides them, so don&#x27;t add them.
-- Only if it&#x27;s a custom-built modal: does it have role=&quot;dialog&quot;,
-  aria-modal=&quot;true&quot;, and inert on the background?
+- If it&#x27;s built with dialog and showModal(), does it avoid adding role, aria-modal, and inert by hand? The browser provides them, so don&#x27;t add them.
+- Only if it&#x27;s a custom-built modal: does it have role=&quot;dialog&quot;, aria-modal=&quot;true&quot;, and inert on the background?
 - Does the close button have an accessible name such as &quot;Close&quot;?
 
 Step 3: Fixes (after I approve)
-- Replace every modal that can be replaced with a dialog element and
-  showModal(). Keep the existing design.
-- If clicking the backdrop used to close the modal, build that separately,
-  because dialog doesn&#x27;t do it by default. If there was a closing animation,
-  tell me how to keep it before you change anything.
-- For modals that are hard to replace, fix the checklist items above one
-  by one.
-- Unless the user&#x27;s answer is strictly required, also suggest an alternative
-  that handles it inside the page instead of a modal.
+- Replace every modal that can be replaced with a dialog element and showModal(). Keep the existing design.
+- If clicking the backdrop used to close the modal, build that separately, because dialog doesn&#x27;t do it by default. If there was a closing animation, tell me how to keep it before you change anything.
+- For modals that are hard to replace, fix the checklist items above one by one.
+- Unless the user&#x27;s answer is strictly required, also suggest an alternative that handles it inside the page instead of a modal.
 
 Show me the same checklist table before and after the changes.</pre>
 </section>
@@ -584,27 +485,20 @@ What to check
 2. Any setting, CSS, or script that locks screen orientation
 3. Features that work only by drag, swipe, long press, or shake
 4. Content that appears only on hover (tooltips, dropdowns, hidden buttons)
-5. Touch targets smaller than 24x24 px (below the WCAG minimum) and smaller
-   than 44x44 px (below the recommended size), reported separately, along with
-   targets that don&#x27;t have enough space from their neighbors
+5. Touch targets smaller than 24x24 px and smaller than 44x44 px (below the recommended size), reported separately, along with targets that don&#x27;t have enough space from their neighbors. A target under 24x24 px isn&#x27;t automatically a violation. Check whether an exception applies: enough space around it, another control that does the same thing, a link inside a sentence, an unstyled browser control, or a size that is essential
 6. Sections that cause horizontal scrolling
 
-Report your findings in a table first, and wait for my approval before
-making changes.
+Report your findings in a table first, and wait for my approval before making changes.
 | Item | Location | Problem | Proposed fix | Desktop impact |
 
 Fix rules
-- Remove the zoom restrictions. If removing them breaks the layout, tell me
-  and propose a responsive fix.
-- Don&#x27;t remove gesture features. Add a simple tap alternative and keep the
-  gesture as a shortcut.
-- Make hover content open on focus and on tap too, and let it stay open
-  until it&#x27;s dismissed.
-- For touch targets, enlarge the area with padding instead of making the
-  icons bigger.
+- Remove the zoom restrictions. If removing them breaks the layout, tell me and propose a responsive fix.
+- Don&#x27;t remove gesture features. Add a simple tap alternative and keep the gesture as a shortcut.
+- For anything that responds to shaking or tilting the device, also add a setting that turns that response off.
+- Make hover content open on focus and on tap too, and let it stay open until it&#x27;s dismissed.
+- For touch targets, enlarge the area with padding instead of making the icons bigger.
 
-For each fix, check whether it affects the desktop layout, and tell me
-before applying any fix that does.</pre>
+For each fix, check whether it affects the desktop layout, and tell me before applying any fix that does.</pre>
 </section>
 
 <section class="snippet" id="chapter-16-three-lines-to-stop-the-bleeding">
@@ -622,35 +516,25 @@ before applying any fix that does.</pre>
     <h3>Chapter 16 — Accessibility diagnosis and repair plan</h3>
     <button type="button" class="subtle" data-copy="chapter-16-accessibility-diagnosis-and-repair-plan-text">Copy prompt</button>
   </div>
-  <pre id="chapter-16-accessibility-diagnosis-and-repair-plan-text">Act as a consultant who diagnoses the accessibility of an existing web app and
-writes a repair plan.
+  <pre id="chapter-16-accessibility-diagnosis-and-repair-plan-text">Act as a consultant who diagnoses the accessibility of an existing web app and writes a repair plan.
 
 Step 1: Diagnose
 Scan the whole project and find issues in these categories:
-fake buttons / meaningless alt text / color contrast /
-keyboard (focus indicator, focus order, keyboard traps) /
-forms (labels, errors) / modals / mobile (viewport, gestures) /
-document basics (lang, title, heading structure)
+fake buttons / meaningless alt text / color contrast / keyboard (focus indicator, focus order, keyboard traps) / forms (labels, errors) / modals / mobile (viewport, gestures) / document basics (lang, title, heading structure)
 
 For each issue, fill in this table:
 | Issue | Location | Shared component? | Severity | On a key journey? | Estimated scope |
-- Severity: &quot;blocker&quot; means some users can&#x27;t use the feature at all,
-  &quot;inconvenience&quot; means they can use it but it&#x27;s hard, and &quot;cosmetic&quot; is everything else.
-- Key journeys are the paths tied directly to the purpose of the app,
-  such as sign-up, sign-in, search, ordering, checkout, and contact.
+- Severity: &quot;blocker&quot; means some users can&#x27;t use the feature at all, &quot;inconvenience&quot; means they can use it but it&#x27;s hard, and &quot;cosmetic&quot; is everything else.
+- Key journeys are the paths tied directly to the purpose of the app, such as sign-up, sign-in, search, ordering, checkout, and contact.
 
 Step 2: Group
 Group the issues that come from the same cause.
 Build the plan around the number of causes, not the number of symptoms.
 
 Step 3: Repair plan
-Sort the groups, starting with the ones where &quot;key journeys, shared components,
-and blockers&quot; overlap, and write a step-by-step plan. Limit each step to one
-component or one cause, and give each step its expected scope of change and
-how to verify it.
+Sort the groups, starting with the ones where &quot;key journeys, shared components, and blockers&quot; overlap, and write a step-by-step plan. Limit each step to one component or one cause, and give each step its expected scope of change and how to verify it.
 
-Do only the diagnosis and the plan for now. I&#x27;ll approve the plan, and then
-we&#x27;ll make the changes one step at a time.</pre>
+Do only the diagnosis and the plan for now. I&#x27;ll approve the plan, and then we&#x27;ll make the changes one step at a time.</pre>
 </section>
 
 <section class="snippet" id="chapter-17-verify-with-the-accessibility-tree">
@@ -662,13 +546,11 @@ we&#x27;ll make the changes one step at a time.</pre>
 
 [paste the role, name, and state here]
 
-I intended this element to be &quot;[e.g., an Add to Cart button]&quot;. Decide whether the tree
-matches what I intended.
+I intended this element to be &quot;[e.g., an Add to Cart button]&quot;. Decide whether the tree matches what I intended.
 Criteria:
 - If the role is generic, it fails. Tell me which element it should be.
 - If the name is empty, or is just a word like &quot;button&quot; or &quot;link&quot;, it fails.
-- If the state doesn&#x27;t match what the code actually does (for example,
-  aria-expanded is there but nothing toggles it), it fails.
+- If the state doesn&#x27;t match what the code actually does (for example, aria-expanded is there but nothing toggles it), it fails.
 
 For each failure, show me the code behind it and a fix.
 After the fix, tell me what should change in the tree.
@@ -685,12 +567,10 @@ Don&#x27;t fix anything yet. Just organize it.
 
 [paste the tool output here]
 
-1. Group the issues that come from the same cause.
-   If 40 issues come from one button component, count them as 1.
+1. Group the issues that come from the same cause. If 40 issues come from one button component, count them as 1.
 2. Make a table by cause:
    | Cause | Issue count | Where it occurs | Shared component? | Severity |
-3. Don&#x27;t count &quot;needs review&quot; items as passes. Collect them separately and write
-   one line for each on what I should check by eye.
+3. Don&#x27;t count &quot;needs review&quot; items as passes. Collect them separately and write one line for each on what I should check by eye.
 4. Move anything on a key journey ([e.g., sign-up or checkout]) to the top.
 
 When you&#x27;re done, I&#x27;ll decide which cause to fix first.</pre>
@@ -712,20 +592,15 @@ Output format
 Review areas (check all five; don&#x27;t skip any)
 1. Keyboard: reaching, operating, order, traps
 2. Name and role: what a screen reader announces, and whether the name fits
-3. State: whether open/closed, selected, error, and loading states are also
-   communicated in ways other than sight
+3. State: whether open/closed, selected, error, and loading states are also communicated in ways other than sight
 4. Color and contrast: reliance on color alone, contrast ratio
 5. Structure: heading levels, lists, form connections
 
 Rules
-- Prefer native HTML in your fixes. Use ARIA only where native HTML can&#x27;t do
-  the job.
-- Mark all five areas as &quot;Checked,&quot; including the ones where you found no
-  issue.
-- Put anything you aren&#x27;t sure about in a separate &quot;Needs human review&quot; list,
-  and say what I need to check.
-- Report problems that seem to come from outside this code (global CSS,
-  shared layout, parent components) separately, with the suspected location.
+- Prefer native HTML in your fixes. Use ARIA only where native HTML can&#x27;t do the job.
+- Mark all five areas as &quot;Checked,&quot; including the ones where you found no issue.
+- Put anything you aren&#x27;t sure about in a separate &quot;Needs human review&quot; list, and say what I need to check.
+- Report problems that seem to come from outside this code (global CSS, shared layout, parent components) separately, with the suspected location.
 - Don&#x27;t point out behavior that isn&#x27;t in the code.</pre>
 </section>
 
@@ -734,25 +609,18 @@ Rules
     <h3>Chapter 19 — Batch fixes from test results</h3>
     <button type="button" class="subtle" data-copy="chapter-19-batch-fixes-from-test-results-text">Copy prompt</button>
   </div>
-  <pre id="chapter-19-batch-fixes-from-test-results-text">Here are my test results, either organized by cause with the prompt from
-Chapter 18 or copied straight from a testing tool. Now it&#x27;s time to fix them.
+  <pre id="chapter-19-batch-fixes-from-test-results-text">Here are my test results, either organized by cause with the prompt from Chapter 18 or copied straight from a testing tool. Now it&#x27;s time to fix them.
 
 [paste the results]
 
-1. If the results aren&#x27;t grouped by cause yet, group them first. I&#x27;ll handle
-   the causes that come from shared components first, so sort the causes in
-   that order.
-2. For each cause, propose a root-cause fix. Remove the cause instead of
-   patching the symptoms one by one.
-3. After I approve, fix one cause at a time, and for each fix, say which
-   reported issues it resolves.
-4. When everything is done, give me two lists: what to confirm in the re-test,
-   and what the automated check can&#x27;t confirm, so I need to look at it myself.
+1. If the results aren&#x27;t grouped by cause yet, group them first. I&#x27;ll handle the causes that come from shared components first, so sort the causes in that order.
+2. For each cause, propose a root-cause fix. Remove the cause instead of patching the symptoms one by one.
+3. After I approve, fix one cause at a time, and for each fix, say which reported issues it resolves.
+4. When everything is done, give me two lists: what to confirm in the re-test, and what the automated check can&#x27;t confirm, so I need to look at it myself.
 
 Constraints
 - Don&#x27;t refactor anything the testing tool didn&#x27;t flag.
-- Don&#x27;t solve a problem by hiding it (overusing aria-hidden, excluding items
-  from the check).</pre>
+- Don&#x27;t solve a problem by hiding it (overusing aria-hidden, excluding items from the check).</pre>
 </section>
 
 <section class="snippet" id="chapter-20-create-an-audit-target-list">
@@ -762,21 +630,16 @@ Constraints
   </div>
   <pre id="chapter-20-create-an-audit-target-list-text">Analyze this project&#x27;s page structure and build an accessibility audit target list.
 
-1. List every route and sort the routes by template type.
-   Merge pages that use the same template into one entry.
+1. List every route and sort the routes by template type. Merge pages that use the same template into one entry.
 2. Propose a sample from these five groups:
-   - Common pages: places every user passes through, such as home, sign-in,
-     and search results
+   - Common pages: places every user passes through, such as home, sign-in, and search results
    - Core task, start to finish: every step of [your core task, e.g., booking a class]
-   - One representative per type: one page per template, the one with the
-     most complex content
-   - States and variations: signed out and signed in, empty lists, error screens,
-     mobile layouts
+   - One representative per type: one page per template, the one with the most complex content
+   - States and variations: signed out and signed in, empty lists, error screens, mobile layouts
    - 2 or 3 random pages: chosen from those not picked above
 3. Put the result in a table:
    | Type | URL | State to check | Why this sample |
-4. Compare the list against the full set of routes, and tell me about any page
-   that no type represents.
+4. Compare the list against the full set of routes, and tell me about any page that no type represents.
 
 I&#x27;ll reuse this list for future checks.
 Also write one line on the rule for deciding whether a newly added page joins the sample.</pre>
@@ -787,13 +650,7 @@ Also write one line on the rule for deciding whether a newly added page joins th
     <h3>Chapter 21 — Set up accessibility linting</h3>
     <button type="button" class="subtle" data-copy="chapter-21-set-up-accessibility-linting-text">Copy prompt</button>
   </div>
-  <pre id="chapter-21-set-up-accessibility-linting-text">Set up accessibility linting for this project. Find and install the right
-plugin for our stack, and promote the accessibility rules from warnings to
-errors. Record the issues that already exist in the codebase as exceptions
-so everything doesn&#x27;t turn red at once. Only newly written code should
-trigger errors. Connect the linter so it runs automatically on save. When
-the setup is done, introduce one accessibility issue on purpose and show me
-that the linter catches it.</pre>
+  <pre id="chapter-21-set-up-accessibility-linting-text">Set up accessibility linting for this project. Find and install the right plugin for our stack, and promote the accessibility rules from warnings to errors. Record the issues that already exist in the codebase as exceptions so everything doesn&#x27;t turn red at once. Only newly written code should trigger errors. Connect the linter so it runs automatically on save. When the setup is done, introduce one accessibility issue on purpose and show me that the linter catches it.</pre>
 </section>
 
 <section class="snippet" id="chapter-21-set-up-automated-accessibility-checks">
@@ -804,29 +661,17 @@ that the linter catches it.</pre>
   <pre id="chapter-21-set-up-automated-accessibility-checks-text">Set up automated accessibility testing for this project.
 
 Before you start
-Compare two testing tools that fit our stack. Compare them on setup
-difficulty, integration with our existing test setup, test coverage, and
-maintenance effort. Give me your recommendation and your reasons, then wait
-for me to choose before you go ahead.
+Compare two testing tools that fit our stack. Compare them on setup difficulty, integration with our existing test setup, test coverage, and maintenance effort. Give me your recommendation and your reasons, then wait for me to choose before you go ahead.
 
 What to set up
-1. Write tests that run the checks on these pages:
-   [your audit target list]
-2. Run the checks automatically before deployment, and block the deployment
-   if any new issue appears.
-3. Record the existing issues as a baseline, and fail the check only when
-   the number of issues goes above the baseline. Commit the baseline file
-   to version control.
-4. Save the results as a report that shows, for each issue, which page and
-   which element it came from.
-5. For anything that only appears after interaction (modals, tabs, error
-   states), add tests that create that state first and then run the check.
+1. Write tests that run the checks on these pages: [your audit target list]
+2. Run the checks automatically before deployment, and block the deployment if any new issue appears.
+3. Record the existing issues in a baseline file, one entry per issue with its rule, page, and element. Fail the check when an issue appears that isn&#x27;t in the file, even if the total hasn&#x27;t gone up. Commit the baseline file to version control.
+4. Save the results as a report that shows, for each issue, which page and which element it came from.
+5. For anything that only appears after interaction (modals, tabs, error states), add tests that create that state first and then run the check.
 
 Verification
-When everything is set up, introduce one accessibility issue on purpose (an
-img with no alt attribute). Confirm that the check actually fails, then
-revert the change. A check that has never failed gives me no proof that it
-works.
+When everything is set up, introduce one accessibility issue on purpose (an img with no alt attribute). Confirm that the check actually fails, then revert the change. A check that has never failed gives me no proof that it works.
 
 Finally, summarize in three lines how to lower the baseline over time.</pre>
 </section>
@@ -836,9 +681,7 @@ Finally, summarize in three lines how to lower the baseline over time.</pre>
     <h3>Chapter 22 — From test to fix with MCP</h3>
     <button type="button" class="subtle" data-copy="chapter-22-from-test-to-fix-with-mcp-text">Copy prompt</button>
   </div>
-  <pre id="chapter-22-from-test-to-fix-with-mcp-text">I&#x27;ve started the dev server locally. Test the order page at localhost:3000,
-group the issues by cause, and fix them. Then test again and confirm
-the count actually went down.</pre>
+  <pre id="chapter-22-from-test-to-fix-with-mcp-text">I&#x27;ve started the dev server locally. Test the order page at localhost:3000, group the issues by cause, and fix them. Then test again and confirm the count actually went down.</pre>
 </section>
 
 <section class="snippet" id="chapter-23-feed-manual-test-results-back-to-the-ai">
@@ -847,8 +690,7 @@ the count actually went down.</pre>
     <button type="button" class="subtle" data-copy="chapter-23-feed-manual-test-results-back-to-the-ai-text">Copy prompt</button>
   </div>
   <pre id="chapter-23-feed-manual-test-results-back-to-the-ai-text">I used a screen reader to do [core task] from start to finish.
-Below is what I experienced, in order. I&#x27;ve written only what I heard and
-what happened to me. I haven&#x27;t guessed at causes.
+Below is what I experienced, in order. I&#x27;ve written only what I heard and what happened to me. I haven&#x27;t guessed at causes.
 
 1. [e.g., the price wasn&#x27;t read out in the product list]
 2. [e.g., I changed the quantity and heard nothing at all]
@@ -856,14 +698,12 @@ what happened to me. I haven&#x27;t guessed at causes.
 4. [e.g., an error appeared and focus jumped to the top of the page]
 
 For each item
-- Find the part of the code you suspect is the cause and give me the file
-  and line.
+- Find the part of the code you suspect is the cause and give me the file and line.
 - If there could be several causes, list them from most to least likely.
 - Propose a fix for each, and after I approve, fix them one at a time.
 - Tell me what to re-check with the screen reader after the fix.
 
-Finally, if there&#x27;s a rule that would keep these problems from coming back,
-suggest it as a sentence to add to my rules file.</pre>
+Finally, if there&#x27;s a rule that would keep these problems from coming back, suggest it as a sentence to add to my rules file.</pre>
 </section>
 
 <section class="snippet" id="chapter-24-shape-the-plan">
@@ -871,46 +711,14 @@ suggest it as a sentence to add to my rules file.</pre>
     <h3>Chapter 24 — Shape the plan</h3>
     <button type="button" class="subtle" data-copy="chapter-24-shape-the-plan-text">Copy prompt</button>
   </div>
-  <pre id="chapter-24-shape-the-plan-text">I want to build [e.g., a signup page for a one-day pour-over class at a
-neighborhood café]. Don&#x27;t write any code yet. Summarize the plan on one page
-of requirements that covers:
+  <pre id="chapter-24-shape-the-plan-text">I want to build [e.g., a signup page for a one-day pour-over class at a neighborhood café]. Don&#x27;t write any code yet. Summarize the plan on one page of requirements that covers:
 
 1. The list of screens this service needs (if one page is enough, say so)
 2. The one key journey every user must be able to complete
-3. The content for each screen, down to headings, paragraphs, tables, and
-   form fields
+3. The content for each screen, down to headings, paragraphs, tables, and form fields
 4. Every input we need from users, and the format of each
 
 Wait for my approval before we move to the next step.</pre>
-</section>
-
-<section class="snippet" id="chapter-24-generate-the-landing-page">
-  <div class="snippet-head">
-    <h3>Chapter 24 — Generate the landing page</h3>
-    <button type="button" class="subtle" data-copy="chapter-24-generate-the-landing-page-text">Copy prompt</button>
-  </div>
-  <pre id="chapter-24-generate-the-landing-page-text">Build a landing page for a one-day class signup. Use a single static HTML
-file with embedded CSS and no external libraries.
-
-Content
-- Class overview: title, description, instructor
-- Schedule, location, and tuition
-- Signup form: name, email address, preferred date, questions or notes
-
-User conditions
-- A keyboard-only user must be able to get from arriving on the page to
-  submitting the form without hitting a wall.
-- A screen reader user must be able to hear the key class details in this
-  order: what, when, where, and how much.
-- Body text at least 16px, color contrast ratio at least 4.5:1, and touch
-  targets at least 44px.
-- Use a native HTML element for choosing the date, not a custom calendar.
-
-Report when you&#x27;re done
-1. The list of accessibility measures you applied
-2. An outline of the heading structure, indented, starting from h1
-3. The Tab key focus order
-4. Every color pair you used, with its contrast ratio</pre>
 </section>
 
 <section class="snippet" id="chapter-24-design-the-color-palette">
@@ -922,13 +730,40 @@ Report when you&#x27;re done
 
 - Give me three pairs: body text on background, accent color, and button color.
 - Show the contrast ratio of each pair in a table.
-- The body text pair must exceed 4.5:1. Large text and UI components must
-  exceed 3:1.
-- For any pair that falls short, suggest an alternative that keeps the hue
-  and adjusts only the lightness.
+- The body text pair must exceed 4.5:1. Large text and the UI components needed to recognize a control or its state must exceed 3:1.
+- For any pair that falls short, suggest an alternative that keeps the hue and adjusts only the lightness.
 
-Set the default body text size to at least 16px and touch targets to at
-least 44px.</pre>
+Set the default body text size to at least 16px and touch targets to at least 44px.</pre>
+</section>
+
+<section class="snippet" id="chapter-24-generate-the-landing-page">
+  <div class="snippet-head">
+    <h3>Chapter 24 — Generate the landing page</h3>
+    <button type="button" class="subtle" data-copy="chapter-24-generate-the-landing-page-text">Copy prompt</button>
+  </div>
+  <pre id="chapter-24-generate-the-landing-page-text">Build a landing page for a one-day class signup. Use a single static HTML file with embedded CSS and no external libraries.
+
+Content
+- Class overview: title, description, instructor, and one photo of the class (a placeholder image is fine) with alt text
+- Schedule, location, and class fee
+- A table of session dates with spots left, marking a full date with the word &quot;Full&quot;
+- Signup form: name, email address, preferred date, questions or notes
+- When a valid form is submitted, show a confirmation message on the page that a screen reader announces. Nothing needs to be saved or sent yet.
+
+Design
+- Use this color palette, which I approved: [paste the palette table from the previous step]
+
+User conditions
+- A keyboard-only user must be able to get from arriving on the page to submitting the form without hitting a wall.
+- A screen reader user must be able to hear the key class details in this order: what, when, where, and how much.
+- Body text at least 16px, color contrast ratio at least 4.5:1, and touch targets at least 44px.
+- Use a native HTML element for choosing the date, not a custom calendar.
+
+Report when you&#x27;re done
+1. The list of accessibility measures you applied
+2. An outline of the heading structure, indented, starting from h1
+3. The Tab key focus order
+4. Every color pair you used, with its contrast ratio</pre>
 </section>
 
 <section class="snippet" id="chapter-24-hand-the-check-results-over-to-be-fixed">
@@ -936,10 +771,7 @@ least 44px.</pre>
     <h3>Chapter 24 — Hand the check results over to be fixed</h3>
     <button type="button" class="subtle" data-copy="chapter-24-hand-the-check-results-over-to-be-fixed-text">Copy prompt</button>
   </div>
-  <pre id="chapter-24-hand-the-check-results-over-to-be-fixed-text">Below is the automated check output for this page. Group the issues by
-root cause and fix them one at a time. After each fix, give me a one-line
-note on what you changed and why. Don&#x27;t change the visual design. When
-you&#x27;re done, tell me what I should check again.
+  <pre id="chapter-24-hand-the-check-results-over-to-be-fixed-text">Below is the automated check output for this page. Group the issues by root cause and fix them one at a time. After each fix, give me a one-line note on what you changed and why. Don&#x27;t change the visual design. When you&#x27;re done, tell me what I should check again.
 
 [paste the check output here]</pre>
 </section>
@@ -950,8 +782,7 @@ you&#x27;re done, tell me what I should check again.
     <button type="button" class="subtle" data-copy="chapter-24-pre-launch-check-text">Copy prompt</button>
   </div>
   <pre id="chapter-24-pre-launch-check-text">This is a pre-launch check. Review this project against the list below.
-For each item, mark it OK, Problem, or Needs human review, and give me the
-results as a table. Don&#x27;t change anything yet.
+For each item, mark it OK, Problem, or Needs human review, and give me the results as a table. Don&#x27;t change anything yet.
 
 - Is every clickable element a button or an a element?
 - Does every image have appropriate alt text (empty alt for decorative images)?
@@ -969,30 +800,22 @@ results as a table. Don&#x27;t change anything yet.
   </div>
   <pre id="chapter-25-diagnosis-text">Diagnose this whole project for accessibility.
 
-Look for each of these types: fake buttons / meaningless alt text / color
-contrast / keyboard (focus indicator, focus order, keyboard traps) / forms
-(labels, errors) / modals / mobile (viewport, gestures) / document basics
-(lang, title, heading structure, landmarks)
+Look for each of these types: fake buttons / meaningless alt text / color contrast / keyboard (focus indicator, focus order, keyboard traps) / forms (labels, errors) / modals / mobile (viewport, gestures) / document basics (lang, title, heading structure, landmarks)
 
 For each issue, fill in this table:
 | Issue | Location | Shared component? | Severity | On a key journey? |
 
-Then group the issues that share a cause, and write a repair plan sorted so
-that the issues where &quot;key journeys, shared components, and blockers&quot; overlap
-come first. Limit each step to one cause.
+Then group the issues that share a cause, and write a repair plan sorted so that the issues where &quot;key journeys, shared components, and blockers&quot; overlap come first. Limit each step to one cause.
 
-Diagnosis only for now. I&#x27;ll approve the plan, and then we&#x27;ll fix things one
-step at a time.</pre>
+Diagnosis only for now. I&#x27;ll approve the plan, and then we&#x27;ll fix things one step at a time.</pre>
 </section>
 
-<section class="snippet" id="chapter-25-repair-one-step-at-a-time">
+<section class="snippet" id="chapter-25-fix-one-step-at-a-time">
   <div class="snippet-head">
-    <h3>Chapter 25 — Repair one step at a time</h3>
-    <button type="button" class="subtle" data-copy="chapter-25-repair-one-step-at-a-time-text">Copy prompt</button>
+    <h3>Chapter 25 — Fix one step at a time</h3>
+    <button type="button" class="subtle" data-copy="chapter-25-fix-one-step-at-a-time-text">Copy prompt</button>
   </div>
-  <pre id="chapter-25-repair-one-step-at-a-time-text">Carry out only Step 1 of the repair plan. First show me the list of files you
-will change, with the before and after of each change. Apply the change after
-I confirm. Don&#x27;t touch any file that isn&#x27;t in the plan.</pre>
+  <pre id="chapter-25-fix-one-step-at-a-time-text">Carry out only Step 1 of the repair plan. First show me the list of files you will change, with the before and after of each change. Apply the change after I confirm. Don&#x27;t touch any file that isn&#x27;t in the plan.</pre>
 </section>
 
 <section class="snippet" id="chapter-25-build-the-new-feature-under-the-rules">
@@ -1000,17 +823,13 @@ I confirm. Don&#x27;t touch any file that isn&#x27;t in the plan.</pre>
     <h3>Chapter 25 — Build the new feature under the rules</h3>
     <button type="button" class="subtle" data-copy="chapter-25-build-the-new-feature-under-the-rules-text">Copy prompt</button>
   </div>
-  <pre id="chapter-25-build-the-new-feature-under-the-rules-text">Build a reservation inquiry form. The fields are name, email, preferred date,
-and message. Follow these conditions:
-- Give every field a visible label, connected with for and id. Don&#x27;t use
-  placeholder text in place of a label.
-- Mark required fields with the text &quot;(required)&quot; inside the label, not
-  with an asterisk.
-- Show each error as text below its field, in one sentence that says what
-  went wrong, why, and how to fix it. If the submission fails, keep what the
-  user typed.
+  <pre id="chapter-25-build-the-new-feature-under-the-rules-text">Build a reservation inquiry form. The fields are name, email, preferred date, and message. Follow these conditions:
+- Give every field a visible label, connected with for and id. Don&#x27;t use placeholder text in place of a label.
+- Mark required fields with the text &quot;(required)&quot; inside the label, not with an asterisk.
+- Show each error as text below its field, in one sentence that says what went wrong, why, and how to fix it. If the submission fails, keep what the user typed.
 - Add the right autocomplete values to the name and email fields.
 - Use a native input for the date, not a custom calendar.
+- When a valid form is submitted, show a confirmation message on the page that a screen reader announces. Nothing needs to be saved or sent yet.
 When you&#x27;re done, tell me the Tab focus order.</pre>
 </section>
 
@@ -1019,17 +838,12 @@ When you&#x27;re done, tell me the Tab focus order.</pre>
     <h3>Chapter 26 — Pick the sample</h3>
     <button type="button" class="subtle" data-copy="chapter-26-pick-the-sample-text">Copy prompt</button>
   </div>
-  <pre id="chapter-26-pick-the-sample-text">Analyze the page structure of this project and build an accessibility audit
-target list.
+  <pre id="chapter-26-pick-the-sample-text">Analyze the page structure of this project and build an accessibility audit target list.
 
 1. Sort the pages by template type.
-2. Propose a sample from five groups: common pages / every step of the core
-   tasks / one representative per type / states and variations (signed out
-   and signed in, empty lists, error screens) / 2 or 3 random pages.
-3. Put the result in a table with these columns: Type, URL, State to check,
-   Why this page.
-4. Flag the pages whose content changes often (announcements, banners,
-   product lists). They&#x27;ll be the first targets for scheduled checks.
+2. Propose a sample from five groups: common pages / every step of the core tasks / one representative per type / states and variations (signed out and signed in, empty lists, error screens) / 2 or 3 random pages.
+3. Put the result in a table with these columns: Type, URL, State to check, Why this page.
+4. Flag the pages whose content changes often (news updates, banners, product lists). They&#x27;ll be the first targets for scheduled checks.
 
 I&#x27;ll reuse this list in later cycles. Format it so I can save it as a file.</pre>
 </section>
@@ -1039,10 +853,7 @@ I&#x27;ll reuse this list in later cycles. Format it so I can save it as a file.
     <h3>Chapter 26 — Group sample results by root cause</h3>
     <button type="button" class="subtle" data-copy="chapter-26-group-sample-results-by-root-cause-text">Copy prompt</button>
   </div>
-  <pre id="chapter-26-group-sample-results-by-root-cause-text">I&#x27;m going to paste the check results for my [N] sample pages, one after
-another. First pull out the root causes that repeat across pages, and map
-each cause to the template it comes from. Also count how many pages get
-better if I fix a single template.
+  <pre id="chapter-26-group-sample-results-by-root-cause-text">I&#x27;m going to paste the check results for my [N] sample pages, one after another. First pull out the root causes that repeat across pages, and map each cause to the template it comes from. Also count how many pages get better if I fix a single template.
 
 [paste the results page by page]</pre>
 </section>

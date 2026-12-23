@@ -326,6 +326,7 @@ button.subtle {
   justify-content: space-between;
   margin-bottom: 8px;
 }
+.snippet-head h2,
 .snippet-head h3 { margin: 0; }
 .snippet pre {
   margin: 0;

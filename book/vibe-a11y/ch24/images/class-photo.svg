@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300">
+  <rect width="480" height="300" fill="#F3E9DD"/>
+  <rect y="230" width="480" height="70" fill="#8D6E63"/>
+  <!-- pot with a seedling -->
+  <path d="M164 154 h132 l-18 92 h-96z" fill="#A4553A" stroke="#3E2723" stroke-width="4"/>
+  <rect x="152" y="136" width="156" height="24" rx="6" fill="#A4553A" stroke="#3E2723" stroke-width="4"/>
+  <path d="M166 136 q28-24 64-18 q38-8 64 18z" fill="#3E2723"/>
+  <path d="M230 120 v-46" fill="none" stroke="#1B5E20" stroke-width="6" stroke-linecap="round"/>
+  <path d="M230 90 q-48 4-56-34 q42-8 56 34z" fill="#2E7D32"/>
+  <path d="M230 78 q50 2 60-38 q-44-8-60 38z" fill="#1B5E20"/>
+  <!-- empty pot -->
+  <path d="M56 196 h72 l-10 56 h-52z" fill="#A4553A" stroke="#3E2723" stroke-width="4"/>
+  <rect x="50" y="184" width="84" height="16" rx="5" fill="#A4553A" stroke="#3E2723" stroke-width="4"/>
+  <!-- trowel -->
+  <rect x="330" y="242" width="62" height="16" rx="8" fill="#1B5E20"/>
+  <path d="M392 250 h14" fill="none" stroke="#3E2723" stroke-width="7"/>
+  <path d="M404 236 q48-2 58 14 q-10 16-58 14z" fill="#CFC8C2" stroke="#3E2723" stroke-width="3"/>
+  <!-- loose soil -->
+  <path d="M300 268 q22-18 48 0z" fill="#3E2723"/>
+  <circle cx="362" cy="272" r="4" fill="#3E2723"/>
+  <circle cx="286" cy="274" r="3" fill="#3E2723"/>
+</svg>

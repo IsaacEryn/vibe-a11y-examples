@@ -2,7 +2,7 @@
 
 The two "copy-and-paste rules" blocks from Chapter 8 of *Accessible Vibe Coding*.
 Paste them into your project's AI rules file (CLAUDE.md, AGENTS.md, Cursor Rules, and so on).
-The basic rules (Rules 8-1) are enough to start. If your project has a color palette or video,
+The basic rules (Rules 8-1) are enough to start. If your project has a color palette, video, or anything that moves on its own,
 or if it's already live, pick the groups that apply from the optional additions (Rules 8-2)
 and paste them under the basic rules.
 

@@ -99,7 +99,7 @@ LANGS = {
         r_desc='AI 규칙 파일에 붙여 넣는 웹 접근성 규칙. 책 8장의 기본 규칙(규칙 8-1)과 선택 추가(규칙 8-2) 전문.',
         r_h1='접근성 규칙 세트',
         r_lede=('책 8장에서 만드는 규칙입니다. 기본 규칙(규칙 8-1)만으로 시작해도 됩니다. '
-                '색 팔레트나 영상이 있거나 이미 운영하는 서비스라면 '
+                '색 팔레트나 영상, 저절로 움직이는 화면이 있거나, 이미 운영하는 서비스라면 '
                 '<a href="#rules-optional">선택 추가(규칙 8-2)</a>에서 해당하는 묶음만 골라 기본 규칙 아래에 붙이세요.'),
         r_intro=('  <p>AI 코딩 도구가 매번 읽는 규칙 파일(CLAUDE.md, AGENTS.md, Cursor Rules 등)에\n'
                  '     붙여 넣으세요. 한 번 넣어두면 AI가 화면을 만들 때마다 읽습니다.\n'
@@ -128,7 +128,7 @@ LANGS = {
         r_desc='Web accessibility rules to paste into your AI rules file: the basic set (Rules 8-1) and the optional additions (Rules 8-2) from Chapter 8 of the book.',
         r_h1='Accessibility rule sets',
         r_lede=("The rules you build in Chapter 8 of the book. The basic rules (Rules 8-1) are enough to start. "
-                "If your project has a color palette or video, or if it's already live, pick the groups that apply "
+                "If your project has a color palette, video, or anything that moves on its own, or if it's already live, pick the groups that apply "
                 'from the <a href="#rules-optional">optional additions (Rules 8-2)</a> and paste them under the basic rules.'),
         r_intro=('  <p>Paste these rules into the file your AI coding tool reads every time (CLAUDE.md, AGENTS.md, Cursor Rules, and so on).\n'
                  '     Once they are in place, the AI reads them every time it builds a screen.\n'

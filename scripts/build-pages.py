@@ -63,13 +63,15 @@ def slugify(text, seen):
     return slug
 
 
-def snippet(title, body, slug, label, level='h3', note=''):
+def snippet(title, body, slug, label, level='h3', note='', name=''):
     """제목 + 복사 버튼 + (안내 한 문단) + 코드 블록 한 덩어리."""
     note = f'  <p>{note}</p>\n' if note else ''
+    # 보이는 글이 같은 버튼이 여럿이면 name으로 구별한다. 보이는 글을 앞에 그대로 둔다(WCAG 2.5.3).
+    name = f' aria-label="{html.escape(name)}"' if name else ''
     return f'''<section class="snippet" id="{slug}">
   <div class="snippet-head">
     <{level}>{html.escape(title)}</{level}>
-    <button type="button" class="subtle" data-copy="{slug}-text">{label}</button>
+    <button type="button" class="subtle" data-copy="{slug}-text"{name}>{label}</button>
   </div>
 {note}  <pre id="{slug}-text">{html.escape(body)}</pre>
 </section>
@@ -100,7 +102,7 @@ LANGS = {
                 '색 팔레트나 영상이 있거나 이미 운영하는 서비스라면 '
                 '<a href="#rules-optional">선택 추가(규칙 8-2)</a>에서 해당하는 묶음만 골라 기본 규칙 아래에 붙이세요.'),
         r_intro=('  <p>AI 코딩 도구가 매번 읽는 규칙 파일(CLAUDE.md, AGENTS.md, Cursor Rules 등)에\n'
-                 '     붙여 넣으세요. 한 번 넣어두면 앞으로 만드는 모든 화면에 적용됩니다.\n'
+                 '     붙여 넣으세요. 한 번 넣어두면 AI가 화면을 만들 때마다 읽습니다.\n'
                  '     각 규칙을 왜 그렇게 정했는지는 책 8장에서 다룹니다.</p>'),
         r_blocks=(
             dict(slug='rules', copy='규칙 8-1 기본 규칙 복사', note='모든 UI 작업에 적용하는 규칙입니다.'),
@@ -159,7 +161,7 @@ def build_prompts(code='ko'):
     for title, text in items:
         slug = slugify(title, seen)
         toc.append(f'<li><a href="#{slug}">{html.escape(title)}</a></li>')
-        body.append(snippet(title, text, slug, L['p_copy']))
+        body.append(snippet(title, text, slug, L['p_copy'], name=f"{L['p_copy']}: {title}"))
 
     out = head(L, L['p_title'], L['p_desc'], L['p_h1'], L['p_lede'])
     out += ('  <nav class="toc" aria-labelledby="toc-title">\n'
